@@ -16,7 +16,8 @@ import { formulMetni, kazaHesapla, ayarlardanGirdi, sayiBicimle } from '../../lo
 import { gunAnahtari, saatMetni, tamTarihMetni } from '../../logic/tarih';
 import { girisZamani, gununVakitleri } from '../../logic/vakitler';
 import { t, VAKIT_ADLARI } from '../../metinler';
-import { olcu, renk, yaziTipi } from '../../tema';
+import { olcu, renk, temaTercihi, yaziTipi } from '../../tema';
+import { temaTercihiYaz, type TemaTercihi } from '../../temaTercihi';
 import { VAKITLER, type Ayarlar, type GirisSesi, type Vakit } from '../../types';
 import { gizlilikSecenegiGerekli, gizlilikSecenekleriniAc } from '../../reklam';
 import { arkadasinaOner, magazadaPuanla } from '../../puan';
@@ -39,6 +40,7 @@ export default function AyarlarEkrani() {
   const [saatAcik, setSaatAcik] = useState(false);
   const [yedekMesgul, setYedekMesgul] = useState(false);
   const [reklamGizlilik, setReklamGizlilik] = useState(false);
+  const [tema, setTema] = useState<TemaTercihi>(temaTercihi);
 
   useEffect(() => {
     gizlilikSecenegiGerekli().then(setReklamGizlilik);
@@ -234,6 +236,12 @@ export default function AyarlarEkrani() {
           deger={b.cumaBildirimi}
           onChange={(acik) => bildirimDegistir({ cumaBildirimi: acik })}
         />
+        <AnahtarSatiri
+          baslik={t('ayar.aylikOzet')}
+          alt={t('ayar.aylikOzetAlt')}
+          deger={b.aylikOzet}
+          onChange={(acik) => bildirimDegistir({ aylikOzet: acik })}
+        />
         {a.gunlukHedef > 0 ? (
           <AnahtarSatiri
             baslik={t('ayar.kazaHatirlatma')}
@@ -259,6 +267,22 @@ export default function AyarlarEkrani() {
             />
           </View>
         ))}
+      </Bolum>
+
+      <Bolum baslik={t('ayar.gorunum')}>
+        <Secenekler<TemaTercihi>
+          gorunum="cip"
+          secenekler={[
+            { deger: 'sistem', etiket: t('ayar.temaSistem') },
+            { deger: 'acik', etiket: t('ayar.temaAcik') },
+            { deger: 'koyu', etiket: t('ayar.temaKoyu') },
+          ]}
+          deger={tema}
+          onChange={(y) => {
+            if (temaTercihiYaz(y)) setTema(y);
+          }}
+        />
+        {tema !== temaTercihi ? <Text style={stil.not}>{t('ayar.temaNot')}</Text> : null}
       </Bolum>
 
       <Bolum baslik={t('ayar.yedekleme')}>

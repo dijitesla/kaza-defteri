@@ -54,6 +54,7 @@ export function varsayilanAyarlar(): Ayarlar {
       girisSesi: 'ezan',
       cumaBildirimi: true,
       kazaHatirlatma: true,
+      aylikOzet: true,
     },
     dakikaDuzeltme: { sabah: 0, ogle: 0, ikindi: 0, aksam: 0, yatsi: 0 },
     gunlukHedef: 0,

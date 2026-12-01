@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 import { ReklamBandi } from '../../bilesenler/ReklamBandi';
 import { HaftalikGrafik } from '../../bilesenler/HaftalikGrafik';
+import { AylikOzetKarti } from '../../bilesenler/AylikOzetKarti';
 import { RozetIzgarasi, SeriKarti } from '../../bilesenler/Rozetler';
 import { TakvimKarti } from '../../bilesenler/TakvimKarti';
 import { Simge, type SimgeAdi } from '../../bilesenler/Simge';
@@ -99,6 +100,7 @@ export default function Gecmis() {
             </View>
 
             <HaftalikGrafik haftalar={haftalar} />
+            <AylikOzetKarti islemler={islemler} gunluk={veri.gunluk} bugun={bugun} />
             <TakvimKarti gunluk={veri.gunluk} bugun={bugun} ozelHal={veri.ayarlar.ozelGun.acik} />
             <SeriKarti seri={seri} enUzun={enUzun} />
             <RozetIzgarasi liste={rozetListesi} />

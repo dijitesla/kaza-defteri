@@ -19,7 +19,8 @@ export type SimgeAdi =
   | 'yildiz'
   | 'eller'
   | 'takvim'
-  | 'zil';
+  | 'zil'
+  | 'para';
 
 // 24 × 24 birimlik, çizgi tarzı simgeler.
 const CIZIMLER: Record<SimgeAdi, (r: string) => React.ReactNode> = {
@@ -155,6 +156,12 @@ const CIZIMLER: Record<SimgeAdi, (r: string) => React.ReactNode> = {
       <Circle cx={8.5} cy={14.5} r={1.2} fill={r} />
       <Circle cx={12} cy={14.5} r={1.2} fill={r} />
       <Circle cx={15.5} cy={14.5} r={1.2} fill={r} />
+    </>
+  ),
+  para: (r) => (
+    <>
+      <Circle cx={12} cy={12} r={8.5} stroke={r} strokeWidth={2} fill="none" />
+      <Circle cx={12} cy={12} r={4.5} stroke={r} strokeWidth={1.6} fill="none" />
     </>
   ),
   zil: (r) => (

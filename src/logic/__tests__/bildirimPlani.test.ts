@@ -26,6 +26,7 @@ const ayarlar = () => {
   a.konum = { ad: 'Ankara', enlem: 39.92, boylam: 32.85 };
   a.bildirim.yaklasmaDakika = 0; // yeni bildirim türleri ayrı testlerde
   a.bildirim.cumaBildirimi = false;
+  a.bildirim.aylikOzet = false;
   return a;
 };
 const BUGUN = '2026-10-06';
@@ -262,5 +263,29 @@ describe('Cuma ve kaza hedefi hatırlatmaları', () => {
   it('bu bildirimler kayıt yapmaz', () => {
     expect(bildirimCevabi({}, { gun: BUGUN, vakit: 'ogle', tur: 'cuma' }, 'KILDIM')).toBeNull();
     expect(bildirimVerisiOku({ gun: BUGUN, vakit: 'yatsi', tur: 'kaza' })).toEqual({ gun: BUGUN, vakit: 'yatsi', tur: 'kaza' });
+  });
+});
+
+describe('Ay sonu özeti hatırlatması', () => {
+  const aySonu = (l: ReturnType<typeof plan>) => l.filter((b) => b.veri.tur === 'aySonu');
+  const acik = () => {
+    const a = ayarlar();
+    a.bildirim.aylikOzet = true;
+    return a;
+  };
+
+  it('ayın son günü 20:00, plan içinde ay sonu yoksa hiç', () => {
+    expect(aySonu(plan({ ayarlar: acik() }))).toHaveLength(0); // 6-11 Ekim
+    const l = aySonu(plan({ ayarlar: acik(), bugun: '2026-10-29', simdi: new Date(2026, 9, 29, 9, 0) }));
+    expect(l).toHaveLength(1);
+    expect(l[0].zaman).toEqual(new Date(2026, 9, 31, 20, 0));
+    expect(l[0].kategori).toBe('BILGI');
+  });
+
+  it('kapatılabilir ve kayıt yapmaz', () => {
+    expect(aySonu(plan({ bugun: '2026-10-29', simdi: new Date(2026, 9, 29, 9, 0) }))).toHaveLength(0);
+    const v = bildirimVerisiOku({ gun: '2026-10-31', vakit: 'yatsi', tur: 'aySonu' });
+    expect(v).toEqual({ gun: '2026-10-31', vakit: 'yatsi', tur: 'aySonu' });
+    expect(bildirimCevabi({}, v!, 'KILDIM')).toBeNull();
   });
 });

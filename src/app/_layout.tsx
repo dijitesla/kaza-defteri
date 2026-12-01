@@ -64,6 +64,7 @@ function Gezinme() {
           <Stack.Screen name="dualar" />
           <Stack.Screen name="imsakiye" />
           <Stack.Screen name="hatim" />
+          <Stack.Screen name="zekat" />
         </Stack.Protected>
         <Stack.Protected guard={!kurulumTamam}>
           <Stack.Screen name="kurulum" />

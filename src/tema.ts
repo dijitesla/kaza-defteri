@@ -1,8 +1,10 @@
 // Renk, yazı tipi ve ölçüler. Kaynak: docs/SPEC.md, Bölüm 8.
 import { Appearance, type TextStyle } from 'react-native';
+import { temaTercihiOku } from './temaTercihi';
 
-// Açık ve koyu palet aynı anahtarlara sahiptir. Uygulama açılırken telefonun temasına göre seçilir
-// (stiller modül yüklenirken oluştuğu için tema değişikliği bir sonraki açılışta uygulanır).
+// Açık ve koyu palet aynı anahtarlara sahiptir. Uygulama açılırken kullanıcının tercihine
+// (Ayarlar > Görünüm) ya da telefonun temasına göre seçilir. Stiller modül yüklenirken oluştuğu için
+// tema değişikliği bir sonraki açılışta uygulanır.
 const ACIK = {
   gece: '#1C2541', // marka laciverti: koyu kartlar, birincil düğme
   metin: '#1C2541', // ana metin
@@ -87,7 +89,16 @@ const KOYU: typeof ACIK = {
   desen: 'rgba(221,182,101,0.05)',
 };
 
-export const koyuTema = Appearance.getColorScheme() === 'dark';
+export const temaTercihi = temaTercihiOku();
+if (temaTercihi !== 'sistem') {
+  // Tarih seçici, uyarı pencereleri gibi yerel bileşenler de aynı temada açılsın.
+  try {
+    Appearance.setColorScheme(temaTercihi === 'koyu' ? 'dark' : 'light');
+  } catch {
+    // eski sürümlerde yok
+  }
+}
+export const koyuTema = temaTercihi === 'sistem' ? Appearance.getColorScheme() === 'dark' : temaTercihi === 'koyu';
 export const renk = koyuTema ? KOYU : ACIK;
 
 // useFonts ile yüklenen adlar (src/app/_layout.tsx).

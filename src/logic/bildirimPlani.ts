@@ -1,4 +1,5 @@
 // Bildirim planı ve bildirim cevapları. Kaynak: docs/SPEC.md, Bölüm 6.
+import { ayinSonGunu } from './aylikOzet';
 import { t, VAKIT_ADLARI } from '../metinler';
 import type { Ayarlar, GunlukDurum, Vakit } from '../types';
 import { VAKITLER } from '../types';
@@ -10,7 +11,7 @@ import type { VakitAraligi } from './vakitler';
 /** Bugünden itibaren kaç gün planlanır (iOS'ta bekleyen bildirim sınırı 64). */
 export const PLAN_GUN_SAYISI = 6;
 
-export type BildirimTuru = 'giris' | 'soru' | 'yaklasma' | 'sahur' | 'dinigun' | 'cuma' | 'kaza';
+export type BildirimTuru = 'giris' | 'soru' | 'yaklasma' | 'sahur' | 'dinigun' | 'cuma' | 'kaza' | 'aySonu';
 /** GIRIS ve SORU düğmelidir; BILGI yalnızca bilgi verir (vakit yaklaşıyor, sahur, dini gün). */
 export type Kategori = 'GIRIS' | 'SORU' | 'BILGI';
 
@@ -40,6 +41,8 @@ const DINI_GUN_SAATI = 10;
 export const CUMA_ONCE_DK = 60;
 /** Kaza hedefi hatırlatması saati (yerel). */
 export const KAZA_HATIRLATMA_SAATI = 21;
+/** Aylık özet hatırlatması ayın son günü bu saatte. */
+export const AY_SONU_SAATI = 20;
 
 const DK = 60_000;
 
@@ -201,6 +204,18 @@ export function bildirimPlani(g: PlanGirdisi): PlanliBildirim[] {
         veri: { gun, vakit: 'yatsi', tur: 'kaza' },
       });
     }
+    if (bildirim.aylikOzet && ayinSonGunu(gun)) {
+      const zaman = gunOglesi(gun);
+      zaman.setHours(AY_SONU_SAATI, 0, 0, 0);
+      liste.push({
+        id: bildirimId(gun, 'yatsi', 'aySonu'),
+        zaman,
+        kategori: 'BILGI',
+        baslik: t('bildirim.aySonuBaslik'),
+        govde: t('bildirim.aySonuGovde'),
+        veri: { gun, vakit: 'yatsi', tur: 'aySonu' },
+      });
+    }
   }
 
   // Geçersiz zamanlar (ör. kutup bölgelerinde hesaplanamayan vakit) planlanmaz.
@@ -225,7 +240,7 @@ export function bildirimVerisiOku(x: unknown): BildirimVerisi | null {
   const v = x as Record<string, unknown>;
   if (typeof v.gun !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v.gun)) return null;
   if (!VAKITLER.includes(v.vakit as Vakit)) return null;
-  if (!['giris', 'soru', 'yaklasma', 'sahur', 'dinigun', 'cuma', 'kaza'].includes(v.tur as string)) return null;
+  if (!['giris', 'soru', 'yaklasma', 'sahur', 'dinigun', 'cuma', 'kaza', 'aySonu'].includes(v.tur as string)) return null;
   return { gun: v.gun, vakit: v.vakit as Vakit, tur: v.tur as BildirimTuru };
 }
 

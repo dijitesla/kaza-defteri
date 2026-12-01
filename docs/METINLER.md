@@ -137,6 +137,14 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | gecmis.haftalikVakit | Kılınan vakit |
 | gecmis.haftaEtiket | {tarih} haftası |
 | gecmis.tamamlandi | %{n} tamamlandı |
+| gecmis.aylik | Aylık özet |
+| gecmis.aylikKaza | Kılınan kaza |
+| gecmis.aylikVakit | Kılınan vakit |
+| gecmis.aylikTamGun | Beş vaktin tamam olduğu gün |
+| gecmis.aylikSeri | En uzun seri (gün) |
+| gecmis.aylikKilinamadi | Bu ay {n} vakit kılınamadı olarak işaretlendi. |
+| gecmis.aylikEnCok | En çok kaza kılınan gün: {tarih} ({n} kaza) |
+| gecmis.aylikBos | Bu ay için henüz kayıt yok. |
 
 ## Vakitler
 | Anahtar | Metin |
@@ -264,6 +272,41 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | rehber.imsakiyePaylasSatir | {tarih}: İmsak {imsak}, İftar {iftar} |
 | rehber.imsakiyePaylasSon | Kaza Defteri ile hazırlandı: {link} |
 
+## Fitre ve zekât
+| Anahtar | Metin |
+|---|---|
+| zekat.baslik | Fitre ve zekât |
+| zekat.alt | Hesaplama |
+| zekat.zekat | Zekât |
+| zekat.fitre | Fitre |
+| zekat.fitreAciklama | Fitre, Ramazan Bayramı'ndan önce aile reisinin kendisi ve bakmakla yükümlü olduğu kişiler için verilir. Kişi başı tutarı her yıl Diyanet İşleri Başkanlığı açıklar. |
+| zekat.kisi | Kaç kişi için? |
+| zekat.kisiBasi | Kişi başı fitre tutarı |
+| zekat.kisiBasiAlt | Bu yıl açıklanan tutarı yaz. |
+| zekat.fitreFormul | {kisi} kişi × {tutar} ₺ = {toplam} ₺ |
+| zekat.zekatAciklama | Borçların düşüldükten sonra kalan varlığın nisap miktarına ulaşıyor ve üzerinden bir yıl geçmişse kırkta biri zekât olarak verilir. Tutarları bugünkü değerleriyle yaz. |
+| zekat.altinFiyat | 1 gram altının bugünkü fiyatı |
+| zekat.altinFiyatAlt | Nisap bu fiyata göre hesaplanır. |
+| zekat.nakit | Nakit ve banka hesapları |
+| zekat.altinGram | Altın (gram) |
+| zekat.doviz | Döviz |
+| zekat.dovizAlt | Türk lirası karşılığı. |
+| zekat.ticariMal | Ticari mallar |
+| zekat.alacak | Alacaklar |
+| zekat.alacakAlt | Geri alınması umulan alacaklar. |
+| zekat.borc | Borçlar |
+| zekat.nisapGram | Nisap (gram altın) |
+| zekat.nisapGramAlt | Boş bırakırsan Diyanet İşleri Başkanlığı'nın esas aldığı 80,18 gram kullanılır. |
+| zekat.fiyatGir | Nisabı hesaplamak için altının gram fiyatını yaz. |
+| zekat.sonuc | Sonuç |
+| zekat.nisapAlti | Zekât düşmüyor |
+| zekat.formulVarlik | Varlık {varlik} ₺ − borç {borc} ₺ = {net} ₺ |
+| zekat.formulNisap | Nisap: {gram} g × {fiyat} ₺ = {nisap} ₺ |
+| zekat.formulZekat | Zekât: {net} ₺ ÷ 40 = {zekat} ₺ |
+| zekat.formulNisapAlti | Net varlık nisap miktarının altında. |
+| zekat.havl | Ev, araba, ev eşyası gibi kullanılan mallar hesaba katılmaz. |
+| zekat.uyari | Hesap yalnızca girdiğin tutarlara dayanır ve kaydedilmez. Emin olmadığın durumlar için müftülüğe danışabilirsin. |
+
 ## Ramazan
 | Anahtar | Metin |
 |---|---|
@@ -349,6 +392,8 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | bildirim.cumaGovde | Bugün Cuma. Öğle vakti {saat}. |
 | bildirim.kazaBaslik | Kaza hedefin |
 | bildirim.kazaGovde | Bugünkü hedefin {n} kaza namazı. Gün bitmeden kılabilirsin. |
+| bildirim.aySonuBaslik | Ay bitiyor |
+| bildirim.aySonuGovde | Bu ay kaç kaza kıldığına ve namazlarına Geçmiş ekranından bakabilirsin. |
 
 ## Ayarlar
 | Anahtar | Metin |
@@ -384,12 +429,19 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | ayar.cumaBildirimi | Cuma hatırlatması |
 | ayar.cumaBildirimiAlt | Cuma günü öğle vaktinden bir saat önce. |
 | ayar.kazaHatirlatma | Kaza hedefi hatırlatması |
+| ayar.aylikOzet | Ay sonu özeti |
+| ayar.aylikOzetAlt | Ayın son günü saat 20:00'de ayın özetini hatırlatır. |
 | ayar.kazaHatirlatmaAlt | Günlük hedefini tamamlamadığın günlerde saat 21:00'de. |
 | ayar.kapali | Kapalı |
 | ayar.izinYok | Bildirim izni kapalı. Hatırlatmalar gelmeyecek. |
 | ayar.izinVer | İzin ver |
 | ayar.kesinAlarm | Hatırlatmalar gecikebilir. "Alarmlar ve hatırlatıcılar" iznini aç. |
 | ayar.kesinAlarmDugme | Ayarı aç |
+| ayar.gorunum | Görünüm |
+| ayar.temaSistem | Telefona göre |
+| ayar.temaAcik | Açık |
+| ayar.temaKoyu | Koyu |
+| ayar.temaNot | Yeni tema, uygulamayı kapatıp yeniden açınca uygulanır. |
 | ayar.yedekleme | Yedekleme |
 | ayar.yedekAl | Yedek al |
 | ayar.yedekAlAlt | Telefon değiştirmeden önce yedeğini al ve güvenli bir yere kaydet. |

@@ -34,6 +34,8 @@ export interface Ayarlar {
     // Cuma günü öğleden önce hatırlatma; günlük kaza hedefi tamamlanmadıysa akşam hatırlatma.
     cumaBildirimi: boolean;
     kazaHatirlatma: boolean;
+    // Sürüm 1.2: ayın son günü akşam aylık özet hatırlatması.
+    aylikOzet: boolean;
   };
   dakikaDuzeltme: Record<Vakit, number>; // -10..+10
   // Günde kaç kaza kılınması hedefleniyor; 0 = hedef yok. Bitiş tarihi tahmini buna göre. (Sürüm 1.3)

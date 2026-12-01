@@ -1,4 +1,6 @@
 import * as Notifications from 'expo-notifications';
+import { router } from 'expo-router';
+import { bildirimVerisiOku } from './logic/bildirimPlani';
 import { useEffect } from 'react';
 import { useVeri } from './veri';
 
@@ -12,6 +14,10 @@ export function useBildirimCevaplari() {
   useEffect(() => {
     const isle = (r: Notifications.NotificationResponse) => {
       bildirimCevabiIsle(r.notification.request.content.data, r.actionIdentifier);
+      // Ay sonu özeti bildirimine dokununca Geçmiş açılır (gezinme hazır olsun diye bir sonraki turda).
+      if (bildirimVerisiOku(r.notification.request.content.data)?.tur === 'aySonu') {
+        setTimeout(() => router.push('/gecmis'), 0);
+      }
       Notifications.dismissNotificationAsync(r.notification.request.identifier).catch(() => {});
       Notifications.clearLastNotificationResponseAsync().catch(() => {});
     };

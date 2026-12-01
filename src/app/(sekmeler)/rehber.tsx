@@ -19,6 +19,7 @@ const KUTULAR: { baslik: MetinAnahtari; alt?: MetinAnahtari; simge: SimgeAdi; yo
   { baslik: 'rehber.dualar', alt: 'rehber.dualarAlt', simge: 'eller', yol: '/dualar' },
   { baslik: 'rehber.imsakiye', alt: 'rehber.imsakiyeAlt', simge: 'takvim', yol: '/imsakiye' },
   { baslik: 'hatim.baslik', alt: 'hatim.alt', simge: 'kitap', yol: '/hatim' },
+  { baslik: 'zekat.baslik', alt: 'zekat.alt', simge: 'para', yol: '/zekat' },
   { baslik: 'rehber.kible', simge: 'pusula', yol: '/kible' },
   { baslik: 'rehber.zikirmatik', simge: 'tespih', yol: '/zikirmatik' },
   { baslik: 'rehber.kazaOrucu', simge: 'defter', yol: '/kaza-orucu' },
