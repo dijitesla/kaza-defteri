@@ -1,10 +1,12 @@
-// Uygulama açıldığında ya da konum değiştiğinde widget'ı hemen yeniler (yalnızca Android).
+// Uygulama açıldığında ya da veri değiştiğinde widget'ları hemen yeniler (yalnızca Android).
 import { Platform } from 'react-native';
+import type { Islem, KazaDurumu } from '../types';
 
-export function widgetiYenile(): void {
+export function widgetiYenile(veri?: { kurulumTamam: boolean; kaza: KazaDurumu; islemler: Islem[] }): void {
   if (Platform.OS !== 'android') return;
   // Modül yalnızca Android'de yüklenir; web önizlemesinde ve iOS'ta yoktur.
   const { requestWidgetUpdate } = require('react-native-android-widget') as typeof import('react-native-android-widget');
-  const { guncelWidget, WIDGET_ADI } = require('./gorev') as typeof import('./gorev');
-  requestWidgetUpdate({ widgetName: WIDGET_ADI, renderWidget: () => guncelWidget() }).catch(() => {});
+  const g = require('./gorev') as typeof import('./gorev');
+  requestWidgetUpdate({ widgetName: g.WIDGET_ADI, renderWidget: () => g.guncelWidget() }).catch(() => {});
+  requestWidgetUpdate({ widgetName: g.KAZA_WIDGET_ADI, renderWidget: () => g.guncelKazaWidget(veri) }).catch(() => {});
 }

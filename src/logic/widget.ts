@@ -1,5 +1,6 @@
 // Ana ekran widget'ının içeriği: bugünün altı vakti ve sıradaki vakit. Widget çizimi src/widget/.
-import type { Ayarlar } from '../types';
+import type { Ayarlar, Islem, KazaDurumu } from '../types';
+import { donemdeKilinan, ozet } from './islemler';
 import { gunAnahtari, gunEkle, saatMetni } from './tarih';
 import { gununVakitleri, type GununVakitleri } from './vakitler';
 
@@ -34,4 +35,16 @@ export function widgetVerisi(ayarlar: Pick<Ayarlar, 'konum' | 'dakikaDuzeltme'>,
     satirlar: WIDGET_SIRASI.map((k) => ({ anahtar: k, saat: saatMetni(v[k]), siradaki: k === sonraki })),
     siradaki,
   };
+}
+
+export interface KazaWidgetVerisi {
+  kalan: number; // toplam kalan kaza namazı
+  bugun: number; // bugün kılınıp geri alınmamış kaza
+}
+
+/** "Kalan kaza" widget'ının içeriği. */
+export function kazaWidgetVerisi(kaza: KazaDurumu, islemler: Islem[], simdi: Date): KazaWidgetVerisi {
+  const bas = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate());
+  const son = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + 1);
+  return { kalan: ozet(kaza).kalan, bugun: donemdeKilinan(islemler, bas, son) };
 }

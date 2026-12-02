@@ -130,6 +130,12 @@ Not: Google'ın "Veri güvenliği formu için AdMob" belgesi güncel cevapları 
 7. Yayından sonra AdMob > Uygulama ayarları > uygulamayı Play mağazasına bağla.
 8. 1.1.0 ile ülkeler: Üretim > Ülkeler/bölgeler > Türkiye'ye ek olarak Almanya, Avusturya, Belçika, Birleşik Krallık, Danimarka, Fransa, Hollanda, İsveç, İsviçre, Kıbrıs, Norveç (uygulamadaki yurt dışı şehir listesiyle aynı).
 
+## Sürüm notu (1.2.0)
+1.1.0 Play'e yüklenmediyse bu not ikisini birlikte anlatır.
+```
+Yeni: ana ekran widget'ları (namaz vakitleri ve kalan kaza), fitre ve zekât hesabı, aylık özet ve ay sonu hatırlatması, açık/koyu tema seçimi, Kur'an okuma (hatim) takibi, teravih takibi, iftar duaları, imsakiyeyi paylaşma, Avrupa ve KKTC şehirleri, Cuma ve kaza hedefi hatırlatmaları, vakit girdi sesi seçimi. Bildirimler artık dakikasında gelir; uygulama küçüldü.
+```
+
 ## Sürüm notu (1.1.0)
 ```
 Yeni: ana ekran widget'ı, Kur'an okuma (hatim) takibi, Ramazan için teravih takibi, iftar duaları ve imsakiyeyi paylaşma, Avrupa ve KKTC şehirleri, Cuma ve kaza hedefi hatırlatmaları, vakit girdi sesi seçimi. Bildirimler artık dakikasında gelir; uygulama küçüldü.

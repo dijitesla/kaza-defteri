@@ -102,6 +102,8 @@ function yaz(islem: () => Promise<void>): void {
   });
 }
 
+const widgetVerisiAl = (v: Veri) => ({ kurulumTamam: v.ayarlar.kurulumTamam, kaza: v.kaza, islemler: v.islemler });
+
 export function VeriSaglayici({ children }: { children: (hazir: boolean) => ReactNode }) {
   const [veri, setVeri] = useState<Veri | null>(null);
   const son = useRef<Veri | null>(null);
@@ -110,7 +112,7 @@ export function VeriSaglayici({ children }: { children: (hazir: boolean) => Reac
     const v = son.current;
     if (v) {
       bildirimleriPlanla(v.ayarlar, v.gunluk, v.islemler);
-      widgetiYenile();
+      widgetiYenile(widgetVerisiAl(v));
     }
   }, []);
 
@@ -142,7 +144,10 @@ export function VeriSaglayici({ children }: { children: (hazir: boolean) => Reac
     const kazaDegisti = yeni.islemler !== onceki.islemler && v.ayarlar.gunlukHedef > 0;
     if (yeni.gunluk !== onceki.gunluk || yeni.ayarlar !== onceki.ayarlar || kazaDegisti) {
       bildirimleriPlanla(v.ayarlar, v.gunluk, v.islemler);
-      widgetiYenile();
+    }
+    // Vakit widget'ı ayara, kaza widget'ı borca bağlı; yazma bitmeden güncel veriyle çizilir.
+    if (yeni.ayarlar !== onceki.ayarlar || yeni.kaza !== onceki.kaza || yeni.islemler !== onceki.islemler) {
+      widgetiYenile(widgetVerisiAl(v));
     }
   }, []);
 
@@ -154,7 +159,7 @@ export function VeriSaglayici({ children }: { children: (hazir: boolean) => Reac
     son.current = v;
     setVeri(v);
     bildirimleriPlanla(v.ayarlar, v.gunluk, v.islemler);
-    widgetiYenile();
+    widgetiYenile(widgetVerisiAl(v));
   }, []);
 
   const kazaKil = useCallback(
@@ -271,7 +276,7 @@ export function VeriSaglayici({ children }: { children: (hazir: boolean) => Reac
     son.current = v;
     setVeri(v);
     bildirimleriPlanla(v.ayarlar, v.gunluk, v.islemler);
-    widgetiYenile();
+    widgetiYenile(widgetVerisiAl(v));
   }, []);
 
   const deger = useMemo(

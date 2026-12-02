@@ -234,6 +234,11 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | widget.siradaki | {vakit} {saat} |
 | widget.yarin | Yarın {vakit} {saat} |
 | widget.kurulum | Vakitleri görmek için Kaza Defteri'ni aç ve konumunu seç. |
+| widget.kazaEtiket | Kalan kaza |
+| widget.kazaAciklama | Kalan kaza namazı ve bugün kılınan |
+| widget.kalan | Kalan kaza |
+| widget.bugunKilinan | Bugün kılınan: {n} |
+| widget.kurulumKaza | Kaza borcunu görmek için Kaza Defteri'ni aç ve kurulumu bitir. |
 
 ## Kur'an okuma
 | Anahtar | Metin |
