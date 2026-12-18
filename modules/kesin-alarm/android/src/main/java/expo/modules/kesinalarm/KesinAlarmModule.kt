@@ -34,5 +34,17 @@ class KesinAlarmModule : Module() {
       context.startActivity(intent)
       true
     }
+
+    // Bildirim çubuğunda sıradaki vakit: liste JSON [{zaman, baslik, govde}].
+    Function("kaliciGuncelle") { liste: String, kanalAdi: String ->
+      KaliciBildirim.kaydet(context, liste, kanalAdi)
+      KaliciBildirim.goster(context)
+      true
+    }
+
+    Function("kaliciKapat") {
+      KaliciBildirim.kapat(context)
+      true
+    }
   }
 }

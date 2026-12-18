@@ -4,6 +4,8 @@ import { requireOptionalNativeModule } from 'expo-modules-core';
 interface KesinAlarmModulu {
   izinVar(): boolean;
   ayariAc(): boolean;
+  kaliciGuncelle?(liste: string, kanalAdi: string): boolean;
+  kaliciKapat?(): boolean;
 }
 
 const modul = requireOptionalNativeModule<KesinAlarmModulu>('KesinAlarm');
@@ -23,5 +25,22 @@ export function kesinAlarmAyariniAc(): boolean {
     return modul ? modul.ayariAc() : false;
   } catch {
     return false;
+  }
+}
+
+/** Bildirim çubuğundaki sıradaki vakit bildirimini günceller (yalnızca Android). */
+export function kaliciBildirimGuncelle(liste: { zaman: number; baslik: string; govde: string }[], kanalAdi: string): void {
+  try {
+    modul?.kaliciGuncelle?.(JSON.stringify(liste), kanalAdi);
+  } catch {
+    // modül eski sürümse ya da bildirim izni yoksa sessizce geç
+  }
+}
+
+export function kaliciBildirimKapat(): void {
+  try {
+    modul?.kaliciKapat?.();
+  } catch {
+    // yok say
   }
 }

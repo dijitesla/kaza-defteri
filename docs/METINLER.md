@@ -470,6 +470,8 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | bildirim.aySonuBaslik | Ay bitiyor |
 | bildirim.aySonuGovde | Bu ay kaç kaza kıldığına ve namazlarına Geçmiş ekranından bakabilirsin. |
 | bildirim.gununBaslik | {baslik} |
+| bildirim.kanalKalici | Sıradaki vakit |
+| kalici.baslik | Sıradaki: {vakit} {saat} |
 
 ## Ayarlar
 | Anahtar | Metin |
@@ -508,6 +510,8 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | ayar.aylikOzet | Ay sonu özeti |
 | ayar.aylikOzetAlt | Ayın son günü saat 20:00'de ayın özetini hatırlatır. |
 | ayar.kazaHatirlatmaAlt | Günlük hedefini tamamlamadığın günlerde saat 21:00'de. |
+| ayar.kaliciVakit | Bildirim çubuğunda sıradaki vakit |
+| ayar.kaliciVakitAlt | Sıradaki vakit ve kalan süre bildirim çubuğunda hep görünür. |
 | ayar.gununBildirimi | Günün ayeti ve hadisi |
 | ayar.gununBildirimiAlt | Her sabah saat 09:00'da günün kartını hatırlatır. |
 | ayar.tesbihatOner | Namazdan sonra tesbihat ve kaza öner |

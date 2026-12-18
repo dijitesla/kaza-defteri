@@ -1,4 +1,6 @@
 // expo-notifications ile planlama, kategoriler ve izin. Plan içeriği src/logic/bildirimPlani.ts'te.
+import { kaliciBildirimGuncelle, kaliciBildirimKapat } from '../modules/kesin-alarm';
+import { kaliciListe } from './logic/kaliciBildirim';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { bildirimPlani, EYLEM } from './logic/bildirimPlani';
@@ -119,6 +121,7 @@ export function bildirimleriPlanla(ayarlar: Ayarlar, gunluk: GunlukDurum, isleml
   sira = sira
     .then(async () => {
       if (!ayarlar.kurulumTamam) return;
+      kaliciBildirimiGuncelle(ayarlar);
       await bildirimleriHazirla();
       await Notifications.cancelAllScheduledNotificationsAsync();
       if (!(await bildirimIzniVar())) return;
@@ -157,4 +160,14 @@ export function bildirimleriPlanla(ayarlar: Ayarlar, gunluk: GunlukDurum, isleml
     })
     .catch(() => {});
   return sira;
+}
+
+/** Android: bildirim çubuğunda sıradaki vakit (ayar açıksa). */
+export function kaliciBildirimiGuncelle(ayarlar: Ayarlar): void {
+  if (Platform.OS !== 'android') return;
+  if (!ayarlar.kurulumTamam || !ayarlar.bildirim.kaliciVakit) {
+    kaliciBildirimKapat();
+    return;
+  }
+  kaliciBildirimGuncelle(kaliciListe(ayarlar, new Date()), t('bildirim.kanalKalici'));
 }

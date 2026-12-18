@@ -130,6 +130,14 @@ Not: Google'ın "Veri güvenliği formu için AdMob" belgesi güncel cevapları 
 7. Yayından sonra AdMob > Uygulama ayarları > uygulamayı Play mağazasına bağla.
 8. 1.1.0 ile ülkeler: Üretim > Ülkeler/bölgeler > Türkiye'ye ek olarak Almanya, Avusturya, Belçika, Birleşik Krallık, Danimarka, Fransa, Hollanda, İsveç, İsviçre, Kıbrıs, Norveç (uygulamadaki yurt dışı şehir listesiyle aynı).
 
+## Sürüm notu (1.4.0)
+1.3.0 yayınlanmadı; bu not ikisini birlikte anlatır.
+```
+<tr-TR>
+Yeni: Günün kartı (ayet, hadis, dua, esma) ve ana ekran widget'ı; namazdan sonra tek dokunuşla tesbihat ya da kaza; Esmaları öğren oyunu; Ramazan günlüğü ve Ramazan'da bir hatim planı; bildirim çubuğunda sıradaki vakit; tebrik ve ilerleme kartlarını paylaşma; yenilenen ana ekran ve Kaza kıl ekranı.
+</tr-TR>
+```
+
 ## Sürüm notu (1.3.0)
 ```
 <tr-TR>

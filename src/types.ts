@@ -38,6 +38,8 @@ export interface Ayarlar {
     aylikOzet: boolean;
     // Sürüm 1.3: sabah günün kartı bildirimi.
     gununBildirimi: boolean;
+    // Android: bildirim çubuğunda sıradaki vakit ve geri sayım.
+    kaliciVakit: boolean;
   };
   dakikaDuzeltme: Record<Vakit, number>; // -10..+10
   // Günde kaç kaza kılınması hedefleniyor; 0 = hedef yok. Bitiş tarihi tahmini buna göre. (Sürüm 1.3)

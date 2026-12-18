@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { Alert, AppState, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, AppState, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { AnahtarSatiri } from '../../bilesenler/AnahtarSatiri';
 import { Dugme } from '../../bilesenler/Dugme';
 import { Ekran } from '../../bilesenler/Ekran';
@@ -236,6 +236,14 @@ export default function AyarlarEkrani() {
           deger={b.cumaBildirimi}
           onChange={(acik) => bildirimDegistir({ cumaBildirimi: acik })}
         />
+        {Platform.OS === 'android' ? (
+          <AnahtarSatiri
+            baslik={t('ayar.kaliciVakit')}
+            alt={t('ayar.kaliciVakitAlt')}
+            deger={b.kaliciVakit}
+            onChange={(acik) => bildirimDegistir({ kaliciVakit: acik })}
+          />
+        ) : null}
         <AnahtarSatiri
           baslik={t('ayar.gununBildirimi')}
           alt={t('ayar.gununBildirimiAlt')}

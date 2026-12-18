@@ -60,6 +60,7 @@ export function varsayilanAyarlar(): Ayarlar {
       kazaHatirlatma: true,
       aylikOzet: true,
       gununBildirimi: true,
+      kaliciVakit: true,
     },
     dakikaDuzeltme: { sabah: 0, ogle: 0, ikindi: 0, aksam: 0, yatsi: 0 },
     gunlukHedef: 0,
