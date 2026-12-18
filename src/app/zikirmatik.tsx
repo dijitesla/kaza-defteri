@@ -21,6 +21,8 @@ import {
   type ZikirDurumu,
   type ZikirHedefi,
 } from '../logic/zikir';
+import { gunAnahtari } from '../logic/tarih';
+import { bugunkuTesbihat, tesbihatEkle, tesbihatSerisi, type TesbihatGunluk } from '../logic/tesbihat';
 import { t } from '../metinler';
 import { olcu, renk, yaziTipi } from '../tema';
 
@@ -37,6 +39,8 @@ export default function Zikirmatik() {
   const [mod, setMod] = useState<Mod>(params.mod === 'tesbihat' ? 'tesbihat' : 'sayac');
   const [tes, setTes] = useState<TesbihatDurumu>(bosTesbihat);
   const [d, setD] = useState<ZikirDurumu | null>(null);
+  const [gunluk, setGunluk] = useState<TesbihatGunluk>({});
+  const bugun = gunAnahtari(new Date());
   const [mesaj, setMesaj] = useState<string | null>(null);
   const mesajZamanlayici = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ilerleme = useSharedValue(0);
@@ -44,6 +48,7 @@ export default function Zikirmatik() {
 
   useEffect(() => {
     depolama.zikirOku().then(setD).catch(() => setD(bosZikir()));
+    depolama.tesbihatOku().then(setGunluk).catch(() => {});
     return () => {
       if (mesajZamanlayici.current) clearTimeout(mesajZamanlayici.current);
     };
@@ -77,6 +82,11 @@ export default function Zikirmatik() {
       if (r.adimBitti) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       setTes(r.durum);
+      if (r.bitti && r.adimBitti) {
+        const yeni = tesbihatEkle(gunluk, gunAnahtari(new Date()));
+        setGunluk(yeni);
+        depolama.tesbihatYaz(yeni).catch(() => {});
+      }
       return;
     }
     if (!d) return;
@@ -206,9 +216,17 @@ export default function Zikirmatik() {
                   <Text style={stil.ipucu}>{mesaj ?? t('zikir.dokun')}</Text>
                   {d.tur > 0 && !mesaj ? <Text style={stil.tur}>{t('zikir.tur', { n: d.tur })}</Text> : null}
                 </>
-              ) : !tesBitti ? (
-                <Text style={stil.ipucu}>{t('zikir.dokun')}</Text>
-              ) : null}
+              ) : (
+                <>
+                  {!tesBitti ? <Text style={stil.ipucu}>{t('zikir.dokun')}</Text> : null}
+                  {bugunkuTesbihat(gunluk, bugun) > 0 ? (
+                    <Text style={stil.tur}>
+                      {t('tesbihat.bugun', { n: bugunkuTesbihat(gunluk, bugun) })}
+                      {tesbihatSerisi(gunluk, bugun) > 1 ? ` · ${t('tesbihat.seri', { n: tesbihatSerisi(gunluk, bugun) })}` : ''}
+                    </Text>
+                  ) : null}
+                </>
+              )}
             </Pressable>
 
             {mod === 'sayac' ? (

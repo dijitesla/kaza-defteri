@@ -11,6 +11,13 @@ import { RamazanKarti } from '../../bilesenler/RamazanKarti';
 import { GokyuzuKarti } from '../../bilesenler/GokyuzuKarti';
 import { GunYayi } from '../../bilesenler/GunYayi';
 import { HadisKarti } from '../../bilesenler/HadisKarti';
+import { GununKarti } from '../../bilesenler/GununKarti';
+import { DINI_GUNLER } from '../../data/diniGunler';
+import { gununIcerigi } from '../../logic/gunun';
+import { gununTebrigi } from '../../logic/paylasim';
+import { bugunkuTesbihat, tesbihatSerisi, type TesbihatGunluk } from '../../logic/tesbihat';
+import { usePaylasim } from '../../paylasim/usePaylasim';
+import type { Vakit } from '../../types';
 import { NamazlarKarti } from '../../bilesenler/NamazlarKarti';
 import { Simge } from '../../bilesenler/Simge';
 import { depolama } from '../../depolama';
@@ -28,7 +35,7 @@ import { cevapsizVakitler, ozelHalVar, yayDurumu, type CevapsizVakit } from '../
 import { bitisTarihi, hedefIlerlemesi } from '../../logic/hedef';
 import { donemdeKilinan, orucOzeti, toplam } from '../../logic/islemler';
 import { sayiBicimle } from '../../logic/kazaHesap';
-import { ayYilMetni, gunAnahtari, gunAyMetni, gunEkle, kucukHarf, saatMetni, uzunTarihMetni } from '../../logic/tarih';
+import { ayYilMetni, gunAnahtari, gunAyMetni, gunEkle, gunOglesi, kucukHarf, saatMetni, uzunTarihMetni } from '../../logic/tarih';
 import { girisZamani, gununVakitleri, siradakiVakit, vakitAraliklari } from '../../logic/vakitler';
 import { t, VAKIT_ADLARI } from '../../metinler';
 import { buyukSayi, olcu, renk, yaziTipi } from '../../tema';
@@ -73,11 +80,31 @@ export default function Bugun() {
   );
   const cisim = gokCismi(simdi, vakitler, yarinVakitleri, dunVakitleri);
 
+  const { paylas, hazirlaniyor, katman } = usePaylasim();
+  const gunun = useMemo(() => gununIcerigi(gunOglesi(bugun)), [bugun]);
+  const tebrik = gununTebrigi(DINI_GUNLER, bugun, simdi.getDay() === 5);
+
+  // Bugünün bir vaktine "Kıldım" denince birkaç saniye "Tesbihat yap" önerisi.
+  const [teklif, setTeklif] = useState<Vakit | null>(null);
+  const teklifZamani = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const tesbihatOner = (gun: string, v: Vakit) => {
+    if (!veri.ayarlar.tesbihatOner || gun !== bugun) return;
+    if (teklifZamani.current) clearTimeout(teklifZamani.current);
+    kapat();
+    setTeklif(v);
+    teklifZamani.current = setTimeout(() => setTeklif(null), 8000);
+  };
+  useEffect(() => () => {
+    if (teklifZamani.current) clearTimeout(teklifZamani.current);
+  }, []);
+
+  const [tesbihat, setTesbihat] = useState<TesbihatGunluk>({});
   const [zikir, setZikir] = useState<ZikirDurumu | null>(null);
   const [teravih, setTeravih] = useState<TeravihDurumu>([]);
   useFocusEffect(
     useCallback(() => {
       depolama.zikirOku().then(setZikir).catch(() => {});
+      depolama.tesbihatOku().then(setTesbihat).catch(() => {});
       depolama.teravihOku().then(setTeravih).catch(() => {});
     }, []),
   );
@@ -144,6 +171,7 @@ export default function Bugun() {
     const id = vakitCevapla(c.gun, c.vakit, cevap);
     if (cevap === 'kilinamadi') goster(t('bugun.kilamadimKayit', { Vakit: VAKIT_ADLARI[c.vakit] }), id);
     else kapat();
+    if (cevap === 'kilindi') tesbihatOner(c.gun, c.vakit);
   };
 
   return (
@@ -195,11 +223,27 @@ export default function Bugun() {
 
           {simdi.getDay() === 5 ? <CumaKarti ogle={vakitler.ogle} simdi={simdi} /> : null}
 
+          {tebrik ? (
+            <Pressable
+              onPress={() => paylas({ tur: 'tebrik', tebrik })}
+              disabled={hazirlaniyor}
+              accessibilityRole="button"
+              style={({ pressed }) => [stil.tebrik, (pressed || hazirlaniyor) && { opacity: 0.7 }]}
+            >
+              <Simge ad="hilal" renk={renk.altin} boyut={20} />
+              <Text style={stil.tebrikMetin}>{t('tebrik.dugme')}</Text>
+              <Simge ad="ok" renk={renk.altin} boyut={18} />
+            </Pressable>
+          ) : null}
+
         <GunYayi vakitler={yay} cisim={cisim} ayEvre={ayEvresi(simdi)} gece={gunEvresi(simdi, vakitler) === 'gece'} />
 
           <NamazlarKarti
             satirlar={yay}
-            onKildim={(v) => vakitCevapla(bugun, v, 'kilindi')}
+            onKildim={(v) => {
+              vakitCevapla(bugun, v, 'kilindi');
+              tesbihatOner(bugun, v);
+            }}
             onKaldir={(v) => cevapKaldir(bugun, v)}
           />
 
@@ -274,6 +318,8 @@ export default function Bugun() {
             />
           ) : null}
 
+          <GununKarti icerik={gunun} onPaylas={() => paylas({ tur: 'gunun', icerik: gunun })} paylasiliyor={hazirlaniyor} />
+
           <HadisKarti etiket={t('hadis.saatlik')} hadis={saatlikHadis(simdi)} />
 
           <Pressable
@@ -286,7 +332,13 @@ export default function Bugun() {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={stil.zikirBaslik}>{t('zikir.baslik')}</Text>
-              {zikir && zikir.tur > 0 ? <Text style={stil.zikirAlt}>{t('zikir.tur', { n: zikir.tur })}</Text> : null}
+              {tesbihatSerisi(tesbihat, bugun) > 1 ? (
+                <Text style={stil.zikirAlt}>{t('tesbihat.seri', { n: tesbihatSerisi(tesbihat, bugun) })}</Text>
+              ) : bugunkuTesbihat(tesbihat, bugun) > 0 ? (
+                <Text style={stil.zikirAlt}>{t('tesbihat.bugun', { n: bugunkuTesbihat(tesbihat, bugun) })}</Text>
+              ) : zikir && zikir.tur > 0 ? (
+                <Text style={stil.zikirAlt}>{t('zikir.tur', { n: zikir.tur })}</Text>
+              ) : null}
             </View>
             <Text style={[buyukSayi, stil.zikirSayi]}>
               {zikir ? zikir.sayi : 0}
@@ -309,6 +361,18 @@ export default function Bugun() {
             <Simge ad="ok" renk={renk.ikincilMetin} boyut={20} />
           </Pressable>
         </ScrollView>
+        {teklif && !cubuk ? (
+          <View style={stil.cubukKap}>
+            <GeriAlCubugu
+              metin={t('tesbihat.oneri', { Vakit: VAKIT_ADLARI[teklif] })}
+              dugmeMetni={t('tesbihat.oneriDugme')}
+              onGeriAl={() => {
+                setTeklif(null);
+                router.push({ pathname: '/zikirmatik', params: { mod: 'tesbihat' } });
+              }}
+            />
+          </View>
+        ) : null}
         {cubuk ? (
           <View style={stil.cubukKap}>
             <GeriAlCubugu
@@ -325,6 +389,7 @@ export default function Bugun() {
           </View>
         ) : null}
       </View>
+      {katman}
       <ReklamBandi />
     </SafeAreaView>
   );
@@ -436,5 +501,15 @@ const stil = StyleSheet.create({
   },
   kibleBaslik: { fontFamily: yaziTipi.kalin, fontSize: 16, color: renk.metin },
   kibleAlt: { fontFamily: yaziTipi.normal, fontSize: 12, color: renk.ikincilMetin },
+  tebrik: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: renk.gece,
+    borderRadius: olcu.kartYaricap,
+    paddingHorizontal: 16,
+    minHeight: olcu.dokunmaMin + 6,
+  },
+  tebrikMetin: { flex: 1, fontFamily: yaziTipi.kalin, fontSize: 14, color: renk.beyaz },
   cubukKap: { position: 'absolute', left: olcu.ekranBosluk, right: olcu.ekranBosluk, bottom: 12 },
 });

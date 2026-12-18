@@ -5,6 +5,7 @@ import { zikriTamamla, type ZikirDurumu } from './zikir';
 import { puanDurumunuTamamla, type PuanDurumu } from './puanIstegi';
 import { teravihiTamamla, type TeravihDurumu } from './teravih';
 import { hatmiTamamla, type HatimDurumu } from './hatim';
+import { tesbihatGunlugunuTamamla, type TesbihatGunluk } from './tesbihat';
 
 /** AsyncStorage'ın kullandığımız kısmı. */
 export interface Depo {
@@ -23,6 +24,7 @@ export const ANAHTAR = {
   puan: 'kd:puan',
   teravih: 'kd:teravih',
   hatim: 'kd:hatim',
+  tesbihat: 'kd:tesbihat',
 } as const;
 
 export const ISLEM_SINIRI = 2000;
@@ -55,9 +57,11 @@ export function varsayilanAyarlar(): Ayarlar {
       cumaBildirimi: true,
       kazaHatirlatma: true,
       aylikOzet: true,
+      gununBildirimi: true,
     },
     dakikaDuzeltme: { sabah: 0, ogle: 0, ikindi: 0, aksam: 0, yatsi: 0 },
     gunlukHedef: 0,
+    tesbihatOner: true,
   };
 }
 
@@ -78,6 +82,7 @@ export function ayarlariTamamla(kayitli: unknown): Ayarlar {
     ...v,
     ...k,
     gunlukHedef: gunSayisi(k.gunlukHedef),
+    tesbihatOner: typeof k.tesbihatOner === 'boolean' ? k.tesbihatOner : v.tesbihatOner,
     konum: { ...v.konum, ...(nesneMi(k.konum) ? k.konum : {}) },
     ozelGun: { ...v.ozelGun, ...(nesneMi(k.ozelGun) ? k.ozelGun : {}) },
     baslangic: { ...v.baslangic, ...(nesneMi(k.baslangic) ? k.baslangic : {}) },
@@ -204,6 +209,12 @@ export function depolamaOlustur(depo: Depo) {
     },
     hatimYaz(hatim: HatimDurumu): Promise<void> {
       return yaz(ANAHTAR.hatim, hatim);
+    },
+    async tesbihatOku(): Promise<TesbihatGunluk> {
+      return tesbihatGunlugunuTamamla(await oku(ANAHTAR.tesbihat));
+    },
+    tesbihatYaz(d: TesbihatGunluk): Promise<void> {
+      return yaz(ANAHTAR.tesbihat, d);
     },
 
     async puanOku(): Promise<PuanDurumu> {

@@ -237,6 +237,18 @@ export default function AyarlarEkrani() {
           onChange={(acik) => bildirimDegistir({ cumaBildirimi: acik })}
         />
         <AnahtarSatiri
+          baslik={t('ayar.gununBildirimi')}
+          alt={t('ayar.gununBildirimiAlt')}
+          deger={b.gununBildirimi}
+          onChange={(acik) => bildirimDegistir({ gununBildirimi: acik })}
+        />
+        <AnahtarSatiri
+          baslik={t('ayar.tesbihatOner')}
+          alt={t('ayar.tesbihatOnerAlt')}
+          deger={a.tesbihatOner}
+          onChange={(acik) => ayarlariGuncelle((x) => ({ ...x, tesbihatOner: acik }))}
+        />
+        <AnahtarSatiri
           baslik={t('ayar.aylikOzet')}
           alt={t('ayar.aylikOzetAlt')}
           deger={b.aylikOzet}

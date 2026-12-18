@@ -1,10 +1,10 @@
 import Svg, { Circle, Path } from 'react-native-svg';
 
 // 360 x 64 birimlik siluet: ortada büyük kubbeli cami, iki minare, uzakta küçük kubbeler.
-const UZAK =
+export const UZAK =
   'M0 64V54h18a10 10 0 0 1 20 0h14v-6h10v6h8a8 8 0 0 1 16 0h10V64Z' +
   'M270 64V55h12a9 9 0 0 1 18 0h10v-7h9v7h12a8 8 0 0 1 16 0h13V64Z';
-const CAMI =
+export const CAMI =
   // gövde ve ana kubbe
   'M128 64V40h10a12 12 0 0 1 22 -4a20 20 0 0 1 40 0a12 12 0 0 1 22 4h10V64Z' +
   // minareler (külah, şerefe, gövde)

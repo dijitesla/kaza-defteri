@@ -36,10 +36,14 @@ export interface Ayarlar {
     kazaHatirlatma: boolean;
     // Sürüm 1.2: ayın son günü akşam aylık özet hatırlatması.
     aylikOzet: boolean;
+    // Sürüm 1.3: sabah günün kartı bildirimi.
+    gununBildirimi: boolean;
   };
   dakikaDuzeltme: Record<Vakit, number>; // -10..+10
   // Günde kaç kaza kılınması hedefleniyor; 0 = hedef yok. Bitiş tarihi tahmini buna göre. (Sürüm 1.3)
   gunlukHedef: number;
+  // Sürüm 1.3: bir vakte "Kıldım" deyince tesbihat önerilir.
+  tesbihatOner: boolean;
 }
 
 export interface KazaDurumu {

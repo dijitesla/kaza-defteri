@@ -27,6 +27,7 @@ const ayarlar = () => {
   a.bildirim.yaklasmaDakika = 0; // yeni bildirim türleri ayrı testlerde
   a.bildirim.cumaBildirimi = false;
   a.bildirim.aylikOzet = false;
+  a.bildirim.gununBildirimi = false;
   return a;
 };
 const BUGUN = '2026-10-06';
@@ -287,5 +288,20 @@ describe('Ay sonu özeti hatırlatması', () => {
     const v = bildirimVerisiOku({ gun: '2026-10-31', vakit: 'yatsi', tur: 'aySonu' });
     expect(v).toEqual({ gun: '2026-10-31', vakit: 'yatsi', tur: 'aySonu' });
     expect(bildirimCevabi({}, v!, 'KILDIM')).toBeNull();
+  });
+});
+
+describe('Günün kartı bildirimi', () => {
+  const gunun = (l: ReturnType<typeof plan>) => l.filter((b) => b.veri.tur === 'gunun');
+  it('her gün 09:00, başlıkta tür, gövdede kısaltılmış metin; kapatılabilir', () => {
+    const a = ayarlar();
+    a.bildirim.gununBildirimi = true;
+    const l = gunun(plan({ ayarlar: a }));
+    expect(l).toHaveLength(PLAN_GUN_SAYISI - 1); // bugün 09:00 geçti (14:00)
+    expect(l[0].zaman).toEqual(new Date(2026, 9, 7, 9, 0));
+    expect(l[0].baslik).toMatch(/^Günün (ayeti|hadisi|duası|esması)/);
+    expect(l[0].govde.length).toBeLessThanOrEqual(140);
+    expect(bildirimCevabi({}, l[0].veri, 'KILDIM')).toBeNull();
+    expect(gunun(plan())).toHaveLength(0);
   });
 });

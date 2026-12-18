@@ -11,7 +11,17 @@ import { KAZA_VAKITLERI, type GunlukDurum, type Islem } from '../types';
 import { Simge } from './Simge';
 
 /** Bir takvim ayının özeti; oklarla önceki aylara gidilir. */
-export function AylikOzetKarti({ islemler, gunluk, bugun }: { islemler: Islem[]; gunluk: GunlukDurum; bugun: string }) {
+export function AylikOzetKarti({
+  islemler,
+  gunluk,
+  bugun,
+  onPaylas,
+}: {
+  islemler: Islem[];
+  gunluk: GunlukDurum;
+  bugun: string;
+  onPaylas?: (ay: string, n: number) => void;
+}) {
   const [y, a] = bugun.split('-').map(Number);
   const [ay, setAy] = useState({ yil: y, ay: a - 1 });
   const buAy = ay.yil === y && ay.ay === a - 1;
@@ -80,6 +90,15 @@ export function AylikOzetKarti({ islemler, gunluk, bugun }: { islemler: Islem[];
           {o.enCokKazaGunu ? (
             <Text style={stil.not}>{t('gecmis.aylikEnCok', { tarih: gunAyMetni(o.enCokKazaGunu.gun), n: o.enCokKazaGunu.kaza })}</Text>
           ) : null}
+          {onPaylas && o.kaza > 0 ? (
+            <Pressable
+              onPress={() => onPaylas(AY_ADLARI[ay.ay], o.kaza)}
+              accessibilityRole="button"
+              style={({ pressed }) => [stil.paylas, pressed && { opacity: 0.7 }]}
+            >
+              <Text style={stil.paylasMetin}>{t('paylasim.ilerlemeDugme')}</Text>
+            </Pressable>
+          ) : null}
         </>
       )}
     </View>
@@ -111,5 +130,13 @@ const stil = StyleSheet.create({
   vakitSayi: { fontFamily: yaziTipi.kalin, fontSize: 14, color: renk.metin, fontVariant: ['tabular-nums'] },
   vakitAd: { fontFamily: yaziTipi.normal, fontSize: 11, color: renk.ikincilMetin },
   not: { fontFamily: yaziTipi.normal, fontSize: 13, color: renk.ikincilMetin, lineHeight: 19 },
+  paylas: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+    backgroundColor: renk.gece,
+  },
+  paylasMetin: { fontFamily: yaziTipi.kalin, fontSize: 13, color: renk.altin },
   bos: { fontFamily: yaziTipi.normal, fontSize: 13, color: renk.ikincilMetin },
 });

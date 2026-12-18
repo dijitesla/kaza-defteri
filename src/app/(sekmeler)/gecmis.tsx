@@ -6,6 +6,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { ReklamBandi } from '../../bilesenler/ReklamBandi';
 import { HaftalikGrafik } from '../../bilesenler/HaftalikGrafik';
 import { AylikOzetKarti } from '../../bilesenler/AylikOzetKarti';
+import { usePaylasim } from '../../paylasim/usePaylasim';
 import { RozetIzgarasi, SeriKarti } from '../../bilesenler/Rozetler';
 import { TakvimKarti } from '../../bilesenler/TakvimKarti';
 import { Simge, type SimgeAdi } from '../../bilesenler/Simge';
@@ -52,6 +53,7 @@ export default function Gecmis() {
   const simdi = useSimdi();
   const bugun = gunAnahtari(simdi);
   const { islemler } = veri;
+  const { paylas, katman } = usePaylasim();
   const o = ozet(veri.kaza);
   const geriAlinacak = geriAlinabilir(islemler);
   const yuzde = o.ilkBorc > 0 ? Math.min(100, Math.round((o.kilinan / o.ilkBorc) * 100)) : 0;
@@ -100,7 +102,7 @@ export default function Gecmis() {
             </View>
 
             <HaftalikGrafik haftalar={haftalar} />
-            <AylikOzetKarti islemler={islemler} gunluk={veri.gunluk} bugun={bugun} />
+            <AylikOzetKarti islemler={islemler} gunluk={veri.gunluk} bugun={bugun} onPaylas={(ay, n) => paylas({ tur: 'ilerleme', ay, n })} />
             <TakvimKarti gunluk={veri.gunluk} bugun={bugun} ozelHal={veri.ayarlar.ozelGun.acik} />
             <SeriKarti seri={seri} enUzun={enUzun} />
             <RozetIzgarasi liste={rozetListesi} />
@@ -119,6 +121,7 @@ export default function Gecmis() {
           />
         )}
       />
+      {katman}
       <ReklamBandi />
     </SafeAreaView>
   );

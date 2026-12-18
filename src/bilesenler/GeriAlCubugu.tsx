@@ -31,15 +31,17 @@ export function useGeriAlCubugu() {
 interface Props {
   metin: string;
   onGeriAl?: () => void;
+  /** Düğme metni; verilmezse "Geri al". */
+  dugmeMetni?: string;
 }
 
-export function GeriAlCubugu({ metin, onGeriAl }: Props) {
+export function GeriAlCubugu({ metin, onGeriAl, dugmeMetni }: Props) {
   return (
     <View style={stil.cubuk} accessibilityLiveRegion="polite">
       <Text style={stil.metin}>{metin}</Text>
       {onGeriAl ? (
         <Pressable onPress={onGeriAl} accessibilityRole="button" hitSlop={10} style={stil.dugme}>
-          <Text style={stil.geriAl}>{t('genel.geriAl')}</Text>
+          <Text style={stil.geriAl}>{dugmeMetni ?? t('genel.geriAl')}</Text>
         </Pressable>
       ) : null}
     </View>

@@ -1,5 +1,6 @@
 // Bildirim planı ve bildirim cevapları. Kaynak: docs/SPEC.md, Bölüm 6.
 import { ayinSonGunu } from './aylikOzet';
+import { gununIcerigi, kisalt } from './gunun';
 import { t, VAKIT_ADLARI } from '../metinler';
 import type { Ayarlar, GunlukDurum, Vakit } from '../types';
 import { VAKITLER } from '../types';
@@ -11,7 +12,7 @@ import type { VakitAraligi } from './vakitler';
 /** Bugünden itibaren kaç gün planlanır (iOS'ta bekleyen bildirim sınırı 64). */
 export const PLAN_GUN_SAYISI = 6;
 
-export type BildirimTuru = 'giris' | 'soru' | 'yaklasma' | 'sahur' | 'dinigun' | 'cuma' | 'kaza' | 'aySonu';
+export type BildirimTuru = 'giris' | 'soru' | 'yaklasma' | 'sahur' | 'dinigun' | 'cuma' | 'kaza' | 'aySonu' | 'gunun';
 /** GIRIS ve SORU düğmelidir; BILGI yalnızca bilgi verir (vakit yaklaşıyor, sahur, dini gün). */
 export type Kategori = 'GIRIS' | 'SORU' | 'BILGI';
 
@@ -43,6 +44,9 @@ export const CUMA_ONCE_DK = 60;
 export const KAZA_HATIRLATMA_SAATI = 21;
 /** Aylık özet hatırlatması ayın son günü bu saatte. */
 export const AY_SONU_SAATI = 20;
+/** Günün kartı bildirimi her sabah bu saatte. */
+export const GUNUN_SAATI = 9;
+const GUNUN_ETIKETI = { ayet: 'gunun.ayet', hadis: 'gunun.hadis', dua: 'gunun.dua', esma: 'gunun.esma' } as const;
 
 const DK = 60_000;
 
@@ -204,6 +208,19 @@ export function bildirimPlani(g: PlanGirdisi): PlanliBildirim[] {
         veri: { gun, vakit: 'yatsi', tur: 'kaza' },
       });
     }
+    if (bildirim.gununBildirimi) {
+      const zaman = gunOglesi(gun);
+      zaman.setHours(GUNUN_SAATI, 0, 0, 0);
+      const c = gununIcerigi(zaman);
+      liste.push({
+        id: bildirimId(gun, 'sabah', 'gunun'),
+        zaman,
+        kategori: 'BILGI',
+        baslik: c.baslik ? `${t(GUNUN_ETIKETI[c.tur])}: ${c.baslik}` : t(GUNUN_ETIKETI[c.tur]),
+        govde: kisalt(c.metin, 140),
+        veri: { gun, vakit: 'sabah', tur: 'gunun' },
+      });
+    }
     if (bildirim.aylikOzet && ayinSonGunu(gun)) {
       const zaman = gunOglesi(gun);
       zaman.setHours(AY_SONU_SAATI, 0, 0, 0);
@@ -240,7 +257,7 @@ export function bildirimVerisiOku(x: unknown): BildirimVerisi | null {
   const v = x as Record<string, unknown>;
   if (typeof v.gun !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v.gun)) return null;
   if (!VAKITLER.includes(v.vakit as Vakit)) return null;
-  if (!['giris', 'soru', 'yaklasma', 'sahur', 'dinigun', 'cuma', 'kaza', 'aySonu'].includes(v.tur as string)) return null;
+  if (!['giris', 'soru', 'yaklasma', 'sahur', 'dinigun', 'cuma', 'kaza', 'aySonu', 'gunun'].includes(v.tur as string)) return null;
   return { gun: v.gun, vakit: v.vakit as Vakit, tur: v.tur as BildirimTuru };
 }
 

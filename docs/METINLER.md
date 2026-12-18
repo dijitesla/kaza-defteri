@@ -172,6 +172,10 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | tesbihat.adim | {n} / 3 |
 | tesbihat.bitti | Tesbihat tamamlandı. Allah kabul etsin. |
 | tesbihat.yeniden | Yeniden başla |
+| tesbihat.bugun | Bugün {n} tesbihat |
+| tesbihat.seri | {n} gündür tesbihat |
+| tesbihat.oneri | {Vakit} namazı kaydedildi. Tesbihat yapmak ister misin? |
+| tesbihat.oneriDugme | Tesbihat yap |
 
 ## Kaza orucu
 | Anahtar | Metin |
@@ -341,6 +345,32 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | hadis.kisalt | Kısalt |
 | hadis.kaynakNotu | Hadis metinleri: Sahîh-i Buhârî Türkçe çevirisi, hadith-api (açık kaynak). |
 
+## Günün kartı
+| Anahtar | Metin |
+|---|---|
+| gunun.ayet | Günün ayeti |
+| gunun.hadis | Günün hadisi |
+| gunun.dua | Günün duası |
+| gunun.esma | Günün esması |
+| gunun.paylas | Paylaş |
+| gunun.okunus | Okunuşu |
+
+## Paylaşım kartları
+| Anahtar | Metin |
+|---|---|
+| paylasim.imza | Kaza Defteri |
+| paylasim.imzaAlt | Kaza namazı takibi ve ezan vakitleri · Google Play |
+| paylasim.hata | Paylaşım kartı hazırlanamadı. |
+| paylasim.ilerleme | {ay} ayında {n} kaza namazı kıldım |
+| paylasim.ilerlemeAlt | Kaza borcumu Kaza Defteri ile takip ediyorum. |
+| paylasim.ilerlemeDugme | İlerlemeni paylaş |
+| tebrik.mubarek | {ad} mübarek olsun |
+| tebrik.kandilAlt | Dualarınızın kabul olması dileğiyle. |
+| tebrik.bayramAlt | Nice huzurlu bayramlara. |
+| tebrik.cuma | Hayırlı Cumalar |
+| tebrik.cumaAlt | Dualarınız kabul olsun. |
+| tebrik.dugme | Tebrik kartı gönder |
+
 ## Kıble
 | Anahtar | Metin |
 |---|---|
@@ -399,6 +429,7 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | bildirim.kazaGovde | Bugünkü hedefin {n} kaza namazı. Gün bitmeden kılabilirsin. |
 | bildirim.aySonuBaslik | Ay bitiyor |
 | bildirim.aySonuGovde | Bu ay kaç kaza kıldığına ve namazlarına Geçmiş ekranından bakabilirsin. |
+| bildirim.gununBaslik | {baslik} |
 
 ## Ayarlar
 | Anahtar | Metin |
@@ -437,6 +468,10 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | ayar.aylikOzet | Ay sonu özeti |
 | ayar.aylikOzetAlt | Ayın son günü saat 20:00'de ayın özetini hatırlatır. |
 | ayar.kazaHatirlatmaAlt | Günlük hedefini tamamlamadığın günlerde saat 21:00'de. |
+| ayar.gununBildirimi | Günün ayeti ve hadisi |
+| ayar.gununBildirimiAlt | Her sabah saat 09:00'da günün kartını hatırlatır. |
+| ayar.tesbihatOner | Namazdan sonra tesbihat öner |
+| ayar.tesbihatOnerAlt | Bir vakte "Kıldım" deyince tesbihat düğmesi çıkar. |
 | ayar.kapali | Kapalı |
 | ayar.izinYok | Bildirim izni kapalı. Hatırlatmalar gelmeyecek. |
 | ayar.izinVer | İzin ver |
