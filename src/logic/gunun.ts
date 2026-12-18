@@ -4,6 +4,7 @@ import { DUALAR } from '../data/dualar';
 import { ESMA } from '../data/esma';
 import { HADISLER } from '../data/hadisler';
 import { KURAN_DUALARI, SURELER, type Sure } from '../data/sureler';
+import { t } from '../metinler';
 import { gunNumarasi } from './hadis';
 
 export type GununTuru = 'ayet' | 'hadis' | 'dua' | 'esma';
@@ -24,7 +25,7 @@ const mod = (a: number, n: number) => ((a % n) + n) % n;
 export function ayetKaynagi(s: Sure): string {
   const ilk = s.ayetler[0].no;
   const son = s.ayetler[s.ayetler.length - 1].no;
-  return `Kur'an-ı Kerim, ${s.sure}:${ilk}${son !== ilk ? `-${son}` : ''}`;
+  return t('gunun.ayetKaynak', { ref: `${s.sure}:${ilk}${son !== ilk ? `-${son}` : ''}` });
 }
 
 /** Sure ya da ayet grubu tek kart: mealler arka arkaya. */
@@ -56,7 +57,7 @@ export function gununIcerigi(simdi: Date): GununIcerigi {
     }
     case 'esma': {
       const e = ESMA[mod(k, ESMA.length)];
-      return { tur, baslik: e.ad, arapca: e.arapca, metin: e.anlam, kaynak: "Esmâü'l-Hüsnâ" };
+      return { tur, baslik: e.ad, arapca: e.arapca, metin: e.anlam, kaynak: t('rehber.esma') };
     }
   }
 }

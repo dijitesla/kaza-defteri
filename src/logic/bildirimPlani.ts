@@ -6,7 +6,7 @@ import type { Ayarlar, GunlukDurum, Vakit } from '../types';
 import { VAKITLER } from '../types';
 import { bugunkuGunler, ramazanGunu } from './diniGun';
 import { vakitHadisi } from './hadis';
-import { gunEkle, gunOglesi, kucukHarf, saatMetni } from './tarih';
+import { gunEkle, gunOglesi, cumleIci, saatMetni } from './tarih';
 import type { VakitAraligi } from './vakitler';
 
 /** Bugünden itibaren kaç gün planlanır (iOS'ta bekleyen bildirim sınırı 64). */
@@ -116,7 +116,7 @@ export function bildirimPlani(g: PlanGirdisi): PlanliBildirim[] {
           zaman: new Date(aralik.giris.getTime() - bildirim.yaklasmaDakika * DK),
           kategori: 'BILGI',
           baslik: t('bildirim.yaklasmaBaslik', { Vakit, dk: bildirim.yaklasmaDakika }),
-          govde: t('bildirim.yaklasmaGovde', { Konum: konum.ad, vakit: kucukHarf(Vakit), saat: saatMetni(aralik.giris) }),
+          govde: t('bildirim.yaklasmaGovde', { Konum: konum.ad, vakit: cumleIci(Vakit), saat: saatMetni(aralik.giris) }),
           veri: { gun, vakit, tur: 'yaklasma' },
         });
       }
@@ -127,7 +127,7 @@ export function bildirimPlani(g: PlanGirdisi): PlanliBildirim[] {
           zaman: aralik.giris,
           kategori: 'GIRIS',
           baslik: t('bildirim.girisBaslik', { Vakit }),
-          govde: girisGovdesi(t('bildirim.girisGovde', { Konum: konum.ad, vakit: kucukHarf(Vakit), saat: saatMetni(aralik.giris) }), vakit, aralik.giris),
+          govde: girisGovdesi(t('bildirim.girisGovde', { Konum: konum.ad, vakit: cumleIci(Vakit), saat: saatMetni(aralik.giris) }), vakit, aralik.giris),
           veri: { gun, vakit, tur: 'giris' },
         });
       }

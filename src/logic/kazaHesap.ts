@@ -1,4 +1,5 @@
 // Kaza borcu hesabı. Kaynak: docs/SPEC.md, Bölüm 4.
+import { t } from '../metinler';
 import type { Ayarlar, KazaVakit, Mezhep } from '../types';
 
 /** 'YYYY-MM' biçiminde ay. */
@@ -95,9 +96,9 @@ export function sayiBicimle(n: number): string {
 
 /** SPEC 4.2: "852 gün × 6 vakit = 5.112" ya da "(852 gün - 196 gün) × 6 vakit = 3.936". */
 export function formulMetni(s: HesapSonucu, ozelGunAcik: boolean): string {
-  const gun = `${sayiBicimle(s.gunSayisi)} gün`;
-  const sol = ozelGunAcik ? `(${gun} - ${sayiBicimle(s.dusulecek)} gün)` : gun;
-  return `${sol} × ${s.vakitSayisi} vakit = ${sayiBicimle(s.toplam)}`;
+  const gun = t('hesap.formulGun', { n: sayiBicimle(s.gunSayisi) });
+  const sol = ozelGunAcik ? `(${gun} - ${t('hesap.formulGun', { n: sayiBicimle(s.dusulecek) })})` : gun;
+  return `${sol} × ${t('hesap.formulVakit', { n: s.vakitSayisi })} = ${sayiBicimle(s.toplam)}`;
 }
 
 export type HesapHatasi = 'hesap.hataGelecek' | 'hesap.hataSira';

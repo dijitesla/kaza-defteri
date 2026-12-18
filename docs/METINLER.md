@@ -52,6 +52,8 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | hesap.formulBaslik | Hesap nasıl yapıldı |
 | hesap.formulHanefi | Her vakit için {gun} kaza: sabah, öğle, ikindi, akşam, yatsı ve vitir. |
 | hesap.formulSafii | Her vakit için {gun} kaza: sabah, öğle, ikindi, akşam ve yatsı. |
+| hesap.formulGun | {n} gün |
+| hesap.formulVakit | {n} vakit |
 | hesap.formulDuzelt | Sayıları istediğin zaman Ayarlar'dan tek tek düzeltebilirsin. |
 | hesap.uyari | Hesap senin girdiğin bilgilere dayanır. Emin olmadığın durumlar için müftülüğe danışabilirsin. |
 | hesap.hataSira | Başlangıç tarihi, düzenli kılmaya başladığın tarihten sonra olamaz. |
@@ -357,6 +359,7 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | gunun.dua | Günün duası |
 | gunun.esma | Günün esması |
 | gunun.paylas | Paylaş |
+| gunun.ayetKaynak | Kur'an-ı Kerim, {ref} |
 | gunun.okunus | Okunuşu |
 
 ## Ramazan günlüğü
@@ -526,6 +529,9 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | ayar.temaAcik | Açık |
 | ayar.temaKoyu | Koyu |
 | ayar.temaNot | Yeni tema, uygulamayı kapatıp yeniden açınca uygulanır. |
+| ayar.dil | Dil |
+| ayar.dilSistem | Telefona göre |
+| ayar.dilNot | Yeni dil, uygulamayı kapatıp yeniden açınca uygulanır. |
 | ayar.yedekleme | Yedekleme |
 | ayar.yedekAl | Yedek al |
 | ayar.yedekAlAlt | Telefon değiştirmeden önce yedeğini al ve güvenli bir yere kaydet. |

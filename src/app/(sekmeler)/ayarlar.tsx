@@ -18,6 +18,7 @@ import { girisZamani, gununVakitleri } from '../../logic/vakitler';
 import { t, VAKIT_ADLARI } from '../../metinler';
 import { olcu, renk, temaTercihi, yaziTipi } from '../../tema';
 import { temaTercihiYaz, type TemaTercihi } from '../../temaTercihi';
+import { DIL_ADLARI, dilTercihiOku, dilTercihiYaz, type DilTercihi } from '../../dilTercihi';
 import { VAKITLER, type Ayarlar, type GirisSesi, type Vakit } from '../../types';
 import { gizlilikSecenegiGerekli, gizlilikSecenekleriniAc } from '../../reklam';
 import { arkadasinaOner, magazadaPuanla } from '../../puan';
@@ -41,6 +42,8 @@ export default function AyarlarEkrani() {
   const [yedekMesgul, setYedekMesgul] = useState(false);
   const [reklamGizlilik, setReklamGizlilik] = useState(false);
   const [tema, setTema] = useState<TemaTercihi>(temaTercihi);
+  const [dilIlk] = useState<DilTercihi>(dilTercihiOku);
+  const [dil, setDil] = useState<DilTercihi>(dilIlk);
 
   useEffect(() => {
     gizlilikSecenegiGerekli().then(setReklamGizlilik);
@@ -303,6 +306,23 @@ export default function AyarlarEkrani() {
           }}
         />
         {tema !== temaTercihi ? <Text style={stil.not}>{t('ayar.temaNot')}</Text> : null}
+      </Bolum>
+
+      <Bolum baslik={t('ayar.dil')}>
+        <Secenekler<DilTercihi>
+          gorunum="cip"
+          secenekler={[
+            { deger: 'sistem', etiket: t('ayar.dilSistem') },
+            { deger: 'tr', etiket: DIL_ADLARI.tr },
+            { deger: 'de', etiket: DIL_ADLARI.de },
+            { deger: 'en', etiket: DIL_ADLARI.en },
+          ]}
+          deger={dil}
+          onChange={(y) => {
+            if (dilTercihiYaz(y)) setDil(y);
+          }}
+        />
+        {dil !== dilIlk ? <Text style={stil.not}>{t('ayar.dilNot')}</Text> : null}
       </Bolum>
 
       <Bolum baslik={t('ayar.yedekleme')}>

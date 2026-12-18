@@ -34,7 +34,7 @@ import { cevapsizVakitler, ozelHalVar, yayDurumu, type CevapsizVakit } from '../
 import { bitisTarihi, hedefIlerlemesi } from '../../logic/hedef';
 import { donemdeKilinan, orucOzeti, toplam } from '../../logic/islemler';
 import { sayiBicimle } from '../../logic/kazaHesap';
-import { ayYilMetni, gunAnahtari, gunAyMetni, gunEkle, gunOglesi, kucukHarf, saatMetni, uzunTarihMetni } from '../../logic/tarih';
+import { ayYilMetni, gunAnahtari, gunAyMetni, gunEkle, gunOglesi, cumleIci, saatMetni, uzunTarihMetni } from '../../logic/tarih';
 import { girisZamani, gununVakitleri, siradakiVakit, vakitAraliklari } from '../../logic/vakitler';
 import { t, VAKIT_ADLARI } from '../../metinler';
 import { buyukSayi, olcu, renk, yaziTipi } from '../../tema';
@@ -45,8 +45,8 @@ import { useVeri } from '../../veri';
 function cevapsizMetni(c: CevapsizVakit, bugun: string): string {
   const ad = VAKIT_ADLARI[c.vakit];
   if (c.gun === bugun) return t('bugun.cevapsizBugun', { Vakit: ad });
-  if (c.gun === gunEkle(bugun, -1)) return t('bugun.cevapsizDun', { vakit: kucukHarf(ad) });
-  return t('bugun.cevapsizTarih', { tarih: gunAyMetni(c.gun), vakit: kucukHarf(ad) });
+  if (c.gun === gunEkle(bugun, -1)) return t('bugun.cevapsizDun', { vakit: cumleIci(ad) });
+  return t('bugun.cevapsizTarih', { tarih: gunAyMetni(c.gun), vakit: cumleIci(ad) });
 }
 
 export default function Bugun() {
