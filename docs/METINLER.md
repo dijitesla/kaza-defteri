@@ -359,6 +359,23 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | gunun.paylas | Paylaş |
 | gunun.okunus | Okunuşu |
 
+## Esma öğrenme
+| Anahtar | Metin |
+|---|---|
+| esmaOgren.baslik | Esmaları öğren |
+| esmaOgren.alt | Her gün birkaç soruyla 99 ismi ve anlamlarını öğren |
+| esmaOgren.ogrenilen | {n} / {toplam} isim öğrenildi |
+| esmaOgren.seri | {n} gündür çalışıyorsun |
+| esmaOgren.soru | Soru {n} / {toplam} |
+| esmaOgren.anlamSor | Bu ismin anlamı hangisi? |
+| esmaOgren.isimSor | Bu anlam hangi isme ait? |
+| esmaOgren.dogru | Doğru! |
+| esmaOgren.yanlis | {ad}: {anlam} |
+| esmaOgren.sonraki | Sonraki soru |
+| esmaOgren.bitir | Turu bitir |
+| esmaOgren.turBitti | Tur bitti: {n} / {toplam} doğru |
+| esmaOgren.yeniTur | Yeni tur |
+
 ## Paylaşım kartları
 | Anahtar | Metin |
 |---|---|

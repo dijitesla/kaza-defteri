@@ -1,4 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Simge } from '../bilesenler/Simge';
 import { AltEkran } from '../bilesenler/AltEkran';
 import { ESMA } from '../data/esma';
 import { gununEsmasi } from '../logic/rehber';
@@ -10,6 +12,17 @@ export default function Esma() {
   const bugunku = gununEsmasi(useSimdi());
   return (
     <AltEkran baslik={t('rehber.esma')}>
+      <Pressable
+        onPress={() => router.push('/esma-ogren')}
+        accessibilityRole="button"
+        style={({ pressed }) => [stil.ogren, pressed && { opacity: 0.85 }]}
+      >
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={stil.ogrenBaslik}>{t('esmaOgren.baslik')}</Text>
+          <Text style={stil.ogrenAlt}>{t('esmaOgren.alt')}</Text>
+        </View>
+        <Simge ad="ok" renk={renk.altin} boyut={20} />
+      </Pressable>
       {ESMA.map((e) => {
         const secili = e.sira === bugunku.sira;
         return (
@@ -31,6 +44,9 @@ export default function Esma() {
 }
 
 const stil = StyleSheet.create({
+  ogren: { backgroundColor: renk.gece, borderRadius: olcu.kartYaricap, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  ogrenBaslik: { fontFamily: yaziTipi.baslik, fontSize: 18, color: renk.beyaz },
+  ogrenAlt: { fontFamily: yaziTipi.normal, fontSize: 13, color: renk.koyuUstuSoluk },
   satir: { backgroundColor: renk.kart, borderRadius: olcu.kartYaricap, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 12 },
   secili: { borderWidth: 2, borderColor: renk.altin },
   no: { width: 32, height: 32, borderRadius: 16, backgroundColor: renk.pasifZemin, alignItems: 'center', justifyContent: 'center' },

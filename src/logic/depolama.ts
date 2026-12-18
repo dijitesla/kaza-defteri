@@ -6,6 +6,7 @@ import { puanDurumunuTamamla, type PuanDurumu } from './puanIstegi';
 import { teravihiTamamla, type TeravihDurumu } from './teravih';
 import { hatmiTamamla, type HatimDurumu } from './hatim';
 import { tesbihatGunlugunuTamamla, type TesbihatGunluk } from './tesbihat';
+import { esmaDurumunuTamamla, type EsmaOgrenDurumu } from './esmaOgren';
 
 /** AsyncStorage'ın kullandığımız kısmı. */
 export interface Depo {
@@ -25,6 +26,7 @@ export const ANAHTAR = {
   teravih: 'kd:teravih',
   hatim: 'kd:hatim',
   tesbihat: 'kd:tesbihat',
+  esma: 'kd:esma',
 } as const;
 
 export const ISLEM_SINIRI = 2000;
@@ -215,6 +217,12 @@ export function depolamaOlustur(depo: Depo) {
     },
     tesbihatYaz(d: TesbihatGunluk): Promise<void> {
       return yaz(ANAHTAR.tesbihat, d);
+    },
+    async esmaOku(): Promise<EsmaOgrenDurumu> {
+      return esmaDurumunuTamamla(await oku(ANAHTAR.esma));
+    },
+    esmaYaz(d: EsmaOgrenDurumu): Promise<void> {
+      return yaz(ANAHTAR.esma, d);
     },
 
     async puanOku(): Promise<PuanDurumu> {
