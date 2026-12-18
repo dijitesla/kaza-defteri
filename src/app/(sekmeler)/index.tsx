@@ -10,7 +10,6 @@ import { DiniGunKarti } from '../../bilesenler/DiniGunKarti';
 import { RamazanKarti } from '../../bilesenler/RamazanKarti';
 import { GokyuzuKarti } from '../../bilesenler/GokyuzuKarti';
 import { GunYayi } from '../../bilesenler/GunYayi';
-import { HadisKarti } from '../../bilesenler/HadisKarti';
 import { GununKarti } from '../../bilesenler/GununKarti';
 import { NamazSonrasiCubugu } from '../../bilesenler/NamazSonrasiCubugu';
 import { DINI_GUNLER } from '../../data/diniGunler';
@@ -31,7 +30,6 @@ import type { ZikirDurumu } from '../../logic/zikir';
 import { teravihDegistir, teravihSayisi, type TeravihDurumu } from '../../logic/teravih';
 import { ReklamBandi } from '../../bilesenler/ReklamBandi';
 import { enYakinDiniGun, gunFarki, ramazanGunu } from '../../logic/diniGun';
-import { saatlikHadis } from '../../logic/hadis';
 import { cevapsizVakitler, ozelHalVar, yayDurumu, type CevapsizVakit } from '../../logic/gunluk';
 import { bitisTarihi, hedefIlerlemesi } from '../../logic/hedef';
 import { donemdeKilinan, orucOzeti, toplam } from '../../logic/islemler';
@@ -237,16 +235,19 @@ export default function Bugun() {
             </Pressable>
           ) : null}
 
-        <GunYayi vakitler={yay} cisim={cisim} ayEvre={ayEvresi(simdi)} gece={gunEvresi(simdi, vakitler) === 'gece'} />
-
-          <NamazlarKarti
+          <View style={stil.gunKart}>
+            <GunYayi vakitler={yay} cisim={cisim} ayEvre={ayEvresi(simdi)} gece={gunEvresi(simdi, vakitler) === 'gece'} gomulu />
+            <View style={stil.ayrac} />
+            <NamazlarKarti
+              gomulu
             satirlar={yay}
             onKildim={(v) => {
               vakitCevapla(bugun, v, 'kilindi');
               tesbihatOner(bugun, v);
             }}
             onKaldir={(v) => cevapKaldir(bugun, v)}
-          />
+            />
+          </View>
 
           {ilkCevapsiz ? (
             <View style={stil.bant}>
@@ -263,52 +264,54 @@ export default function Bugun() {
             </View>
           ) : null}
 
-          <View style={stil.kaza}>
-            <View style={{ flex: 1 }}>
-              <Text style={stil.kazaUst}>{t('bugun.kalanKaza')}</Text>
-              <Text style={[buyukSayi, stil.kazaSayi]}>{sayiBicimle(kalanKaza)}</Text>
-              {hedef > 0 && kalanKaza > 0 ? (
-                <View style={stil.hedef}>
-                  <View style={stil.hedefCubuk}>
-                    <View
-                      style={[
-                        stil.hedefDolu,
-                        { width: `${Math.min(100, (ilerleme.kilinan / hedef) * 100)}%` },
-                        ilerleme.tamam && { backgroundColor: renk.onay },
-                      ]}
-                    />
+          <View style={stil.kazaGrup}>
+            <View style={stil.kaza}>
+              <View style={{ flex: 1 }}>
+                <Text style={stil.kazaUst}>{t('bugun.kalanKaza')}</Text>
+                <Text style={[buyukSayi, stil.kazaSayi]}>{sayiBicimle(kalanKaza)}</Text>
+                {hedef > 0 && kalanKaza > 0 ? (
+                  <View style={stil.hedef}>
+                    <View style={stil.hedefCubuk}>
+                      <View
+                        style={[
+                          stil.hedefDolu,
+                          { width: `${Math.min(100, (ilerleme.kilinan / hedef) * 100)}%` },
+                          ilerleme.tamam && { backgroundColor: renk.onay },
+                        ]}
+                      />
+                    </View>
+                    <Text style={[stil.hedefMetin, ilerleme.tamam && { color: renk.onay }]}>
+                      {ilerleme.tamam ? t('bugun.hedefTamam') : t('bugun.hedefIlerleme', { n: ilerleme.kilinan, hedef })}
+                    </Text>
+                    {bitis ? <Text style={stil.bitis}>{t('bugun.bitisTahmini', { tarih: ayYilMetni(bitis) })}</Text> : null}
                   </View>
-                  <Text style={[stil.hedefMetin, ilerleme.tamam && { color: renk.onay }]}>
-                    {ilerleme.tamam ? t('bugun.hedefTamam') : t('bugun.hedefIlerleme', { n: ilerleme.kilinan, hedef })}
-                  </Text>
-                  {bitis ? <Text style={stil.bitis}>{t('bugun.bitisTahmini', { tarih: ayYilMetni(bitis) })}</Text> : null}
-                </View>
-              ) : null}
+                ) : null}
+              </View>
+              <Pressable
+                onPress={() => router.push('/kaza-kil')}
+                accessibilityRole="button"
+                style={({ pressed }) => [stil.kazaDugme, pressed && { opacity: 0.8 }]}
+              >
+                <Text style={stil.kazaDugmeMetin}>{t('bugun.kazaKil')}</Text>
+              </Pressable>
             </View>
+
             <Pressable
-              onPress={() => router.push('/kaza-kil')}
+              onPress={() => router.push('/kaza-orucu')}
               accessibilityRole="button"
-              style={({ pressed }) => [stil.kazaDugme, pressed && { opacity: 0.8 }]}
+              style={({ pressed }) => [stil.oruc, pressed && { opacity: 0.85 }]}
             >
-              <Text style={stil.kazaDugmeMetin}>{t('bugun.kazaKil')}</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={stil.kazaUst}>{t('oruc.baslik')}</Text>
+                {oruc.ilkBorc > 0 ? (
+                  <Text style={[buyukSayi, stil.orucSayi]}>{t('oruc.gun', { n: sayiBicimle(oruc.kalan) })}</Text>
+                ) : (
+                  <Text style={stil.orucEkle}>{t('oruc.ekle')}</Text>
+                )}
+              </View>
+              <Simge ad="ok" renk={renk.ikincilMetin} boyut={20} />
             </Pressable>
           </View>
-
-          <Pressable
-            onPress={() => router.push('/kaza-orucu')}
-            accessibilityRole="button"
-            style={({ pressed }) => [stil.oruc, pressed && { opacity: 0.85 }]}
-          >
-            <View style={{ flex: 1 }}>
-              <Text style={stil.kazaUst}>{t('oruc.baslik')}</Text>
-              {oruc.ilkBorc > 0 ? (
-                <Text style={[buyukSayi, stil.orucSayi]}>{t('oruc.gun', { n: sayiBicimle(oruc.kalan) })}</Text>
-              ) : (
-                <Text style={stil.orucEkle}>{t('oruc.ekle')}</Text>
-              )}
-            </View>
-            <Simge ad="ok" renk={renk.ikincilMetin} boyut={20} />
-          </Pressable>
 
           {ozelHalAcik ? (
             <AnahtarSatiri
@@ -321,46 +324,46 @@ export default function Bugun() {
 
           <GununKarti icerik={gunun} onPaylas={() => paylas({ tur: 'gunun', icerik: gunun })} paylasiliyor={hazirlaniyor} />
 
-          <HadisKarti etiket={t('hadis.saatlik')} hadis={saatlikHadis(simdi)} />
 
-          <Pressable
-            onPress={() => router.push('/zikirmatik')}
-            accessibilityRole="button"
-            style={({ pressed }) => [stil.zikir, pressed && { opacity: 0.85 }]}
-          >
-            <View style={stil.zikirSimge}>
-              <Simge ad="tespih" renk={renk.altin} boyut={26} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={stil.zikirBaslik}>{t('zikir.baslik')}</Text>
-              {tesbihatSerisi(tesbihat, bugun) > 1 ? (
-                <Text style={stil.zikirAlt}>{t('tesbihat.seri', { n: tesbihatSerisi(tesbihat, bugun) })}</Text>
-              ) : bugunkuTesbihat(tesbihat, bugun) > 0 ? (
-                <Text style={stil.zikirAlt}>{t('tesbihat.bugun', { n: bugunkuTesbihat(tesbihat, bugun) })}</Text>
-              ) : zikir && zikir.tur > 0 ? (
-                <Text style={stil.zikirAlt}>{t('zikir.tur', { n: zikir.tur })}</Text>
-              ) : null}
-            </View>
-            <Text style={[buyukSayi, stil.zikirSayi]}>
-              {zikir ? zikir.sayi : 0}
-              {zikir?.hedef ? <Text style={stil.zikirHedef}> / {zikir.hedef}</Text> : null}
-            </Text>
-          </Pressable>
+          <View style={stil.kutular}>
+            <Pressable
+              onPress={() => router.push('/zikirmatik')}
+              accessibilityRole="button"
+              style={({ pressed }) => [stil.zikir, pressed && { opacity: 0.85 }]}
+            >
+              <View style={stil.zikirSimge}>
+                <Simge ad="tespih" renk={renk.altin} boyut={26} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={stil.zikirBaslik}>{t('zikir.baslik')}</Text>
+                {tesbihatSerisi(tesbihat, bugun) > 1 ? (
+                  <Text style={stil.zikirAlt}>{t('tesbihat.seri', { n: tesbihatSerisi(tesbihat, bugun) })}</Text>
+                ) : bugunkuTesbihat(tesbihat, bugun) > 0 ? (
+                  <Text style={stil.zikirAlt}>{t('tesbihat.bugun', { n: bugunkuTesbihat(tesbihat, bugun) })}</Text>
+                ) : zikir && zikir.tur > 0 ? (
+                  <Text style={stil.zikirAlt}>{t('zikir.tur', { n: zikir.tur })}</Text>
+                ) : null}
+              </View>
+              <Text style={[buyukSayi, stil.zikirSayi]}>
+                {zikir ? zikir.sayi : 0}
+                {zikir?.hedef ? <Text style={stil.zikirHedef}> / {zikir.hedef}</Text> : null}
+              </Text>
+            </Pressable>
 
-          <Pressable
-            onPress={() => router.push('/kible')}
-            accessibilityRole="button"
-            style={({ pressed }) => [stil.kible, pressed && { opacity: 0.85 }]}
-          >
-            <View style={stil.kibleSimge}>
-              <Simge ad="pusula" renk={renk.metin} boyut={24} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={stil.kibleBaslik}>{t('kible.baslik')}</Text>
-              <Text style={stil.kibleAlt}>{t('kible.kartAlt')}</Text>
-            </View>
-            <Simge ad="ok" renk={renk.ikincilMetin} boyut={20} />
-          </Pressable>
+            <Pressable
+              onPress={() => router.push('/kible')}
+              accessibilityRole="button"
+              style={({ pressed }) => [stil.kible, pressed && { opacity: 0.85 }]}
+            >
+              <View style={stil.kibleSimge}>
+                <Simge ad="pusula" renk={renk.metin} boyut={24} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={stil.kibleBaslik}>{t('kible.baslik')}</Text>
+                <Text style={stil.kibleAlt}>{t('kible.kartAlt')}</Text>
+              </View>
+            </Pressable>
+          </View>
         </ScrollView>
         {teklif && !cubuk ? (
           <View style={stil.cubukKap}>
@@ -443,9 +446,11 @@ const stil = StyleSheet.create({
   },
   bantBirincil: { backgroundColor: renk.gece },
   bantDugmeMetin: { fontFamily: yaziTipi.kalin, fontSize: 14, color: renk.metin },
+  gunKart: { backgroundColor: renk.kart, borderRadius: olcu.kartYaricap + 2, overflow: 'hidden' },
+  ayrac: { height: 1, backgroundColor: renk.zemin, marginHorizontal: 14 },
+  kazaGrup: { backgroundColor: renk.kart, borderRadius: olcu.kartYaricap, overflow: 'hidden' },
+  kutular: { flexDirection: 'row', gap: 12 },
   kaza: {
-    backgroundColor: renk.kart,
-    borderRadius: olcu.kartYaricap,
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -461,10 +466,10 @@ const stil = StyleSheet.create({
   bitis: { fontFamily: yaziTipi.normal, fontSize: 12, color: renk.ikincilMetin },
   bantMuaf: { fontFamily: yaziTipi.kalin, fontSize: 13, color: renk.muaf, textAlign: 'center', textDecorationLine: 'underline' },
   oruc: {
-    backgroundColor: renk.kart,
-    borderRadius: olcu.kartYaricap,
+    borderTopWidth: 1,
+    borderTopColor: renk.zemin,
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingVertical: 10,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
@@ -480,13 +485,11 @@ const stil = StyleSheet.create({
   },
   kazaDugmeMetin: { fontFamily: yaziTipi.kalin, fontSize: 15, color: renk.altinUstu },
   zikir: {
+    flex: 1,
     backgroundColor: renk.gece,
     borderRadius: olcu.kartYaricap,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
+    padding: 14,
+    gap: 10,
   },
   zikirSimge: {
     width: 44,
@@ -501,13 +504,11 @@ const stil = StyleSheet.create({
   zikirSayi: { fontSize: 26, lineHeight: 32, color: renk.beyaz },
   zikirHedef: { fontFamily: yaziTipi.normal, fontSize: 14, color: renk.koyuUstuSoluk },
   kible: {
+    flex: 1,
     backgroundColor: renk.kart,
     borderRadius: olcu.kartYaricap,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
+    padding: 14,
+    gap: 10,
   },
   kibleSimge: {
     width: 44,

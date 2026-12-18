@@ -107,6 +107,7 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | kaza.soru | Hangi vaktin kazasını kıldın? |
 | kaza.kalan | kalan |
 | kaza.kaydedildi | {Vakit} kazası kaydedildi |
+| kaza.bugunKilinan | Bugün {n} kaza |
 | kaza.toplam | Toplam kalan: {n} |
 | kaza.gecmis | İşlem geçmişi |
 | kaza.bitti | Bu vaktin kazası tamamlandı. |

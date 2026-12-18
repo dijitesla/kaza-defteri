@@ -45,10 +45,12 @@ interface Props {
   ayEvre: number;
   /** Gece (yatsıdan imsaka) ilerleme çizgisi çizilmez; ay yay boyunca süzülür. */
   gece: boolean;
+  /** Başka bir kartın içinde: kendi zemini ve köşeleri olmaz. */
+  gomulu?: boolean;
 }
 
 /** Günün beş vakti yay üzerinde; güneş ya da ay o anki yerinde, kayarak ilerler. */
-export function GunYayi({ vakitler, cisim, ayEvre, gece }: Props) {
+export function GunYayi({ vakitler, cisim, ayEvre, gece, gomulu }: Props) {
   const [genislik, setGenislik] = useState(0);
   const olcek = genislik / E.g;
   const yukseklik = E.h * olcek + UST_BOSLUK + ETIKET_YUKSEKLIK;
@@ -76,7 +78,7 @@ export function GunYayi({ vakitler, cisim, ayEvre, gece }: Props) {
 
   return (
     <View
-      style={stil.kart}
+      style={[stil.kart, gomulu && { backgroundColor: 'transparent', borderRadius: 0 }]}
       onLayout={(e) => setGenislik(e.nativeEvent.layout.width - 24)}
       accessible
       accessibilityLabel={vakitler.map((v) => `${v.ad} ${v.saat}`).join(', ')}

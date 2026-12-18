@@ -17,7 +17,6 @@ export interface NamazSatiri {
 }
 
 const PARCACIK = 14;
-const TESBIHAT_SURE = 8000;
 
 /**
  * Bugünün beş vakti: girmiş vakte dokununca "Kıldım", kılınmış vakte dokununca işaret kalkar.
@@ -27,14 +26,15 @@ export function NamazlarKarti({
   satirlar,
   onKildim,
   onKaldir,
+  gomulu,
 }: {
   satirlar: NamazSatiri[];
   onKildim: (v: Vakit) => void;
   onKaldir: (v: Vakit) => void;
+  /** Başka bir kartın içinde: kendi zemini ve köşeleri olmaz. */
+  gomulu?: boolean;
 }) {
   const tamam = satirlar.every((s) => s.durum === 'kilindi');
-  const [tesbihat, setTesbihat] = useState(false);
-  const zamanlayici = useRef<ReturnType<typeof setTimeout> | null>(null);
   const patlama = useSharedValue(0);
   const oncekiTamam = useRef(tamam);
 
@@ -48,10 +48,6 @@ export function NamazlarKarti({
     oncekiTamam.current = tamam;
   }, [tamam, patlama]);
 
-  useEffect(() => () => {
-    if (zamanlayici.current) clearTimeout(zamanlayici.current);
-  }, []);
-
   const dokun = (s: NamazSatiri) => {
     if (s.durum === 'kilindi' || s.durum === 'muaf') {
       onKaldir(s.vakit);
@@ -60,29 +56,12 @@ export function NamazlarKarti({
     if (s.durum !== 'devam' && s.durum !== 'cevapsiz') return;
     onKildim(s.vakit);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    setTesbihat(true);
-    if (zamanlayici.current) clearTimeout(zamanlayici.current);
-    zamanlayici.current = setTimeout(() => setTesbihat(false), TESBIHAT_SURE);
   };
 
   return (
-    <View style={stil.kart}>
+    <View style={[stil.kart, gomulu && stil.gomulu]}>
       <View style={stil.ust}>
         <Text style={stil.baslik}>{t('namaz.baslik')}</Text>
-        {tesbihat ? (
-          <Pressable
-            onPress={() => {
-              setTesbihat(false);
-              router.push({ pathname: '/zikirmatik', params: { mod: 'tesbihat' } });
-            }}
-            accessibilityRole="button"
-            hitSlop={8}
-            style={stil.tesbihat}
-          >
-            <Simge ad="tespih" renk={renk.altinUstu} boyut={14} />
-            <Text style={stil.tesbihatMetin}>{t('namaz.tesbihat')}</Text>
-          </Pressable>
-        ) : null}
       </View>
 
       <View style={stil.sira}>
@@ -169,18 +148,9 @@ function Parcacik({ i, p }: { i: number; p: SharedValue<number> }) {
 
 const stil = StyleSheet.create({
   kart: { backgroundColor: renk.kart, borderRadius: olcu.kartYaricap, padding: 14, gap: 10 },
+  gomulu: { backgroundColor: 'transparent', borderRadius: 0, paddingTop: 8 },
   ust: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 28 },
   baslik: { fontFamily: yaziTipi.kalin, fontSize: 15, color: renk.metin },
-  tesbihat: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: renk.altin,
-    borderRadius: 14,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  tesbihatMetin: { fontFamily: yaziTipi.kalin, fontSize: 12, color: renk.altinUstu },
   sira: { flexDirection: 'row', justifyContent: 'space-between' },
   hucre: { flex: 1, alignItems: 'center', gap: 4 },
   daire: {
