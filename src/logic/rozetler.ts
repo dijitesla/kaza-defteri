@@ -3,6 +3,7 @@ import type { GunlukDurum, KazaDurumu } from '../types';
 import { VAKITLER } from '../types';
 import { ozet } from './islemler';
 import { gunEkle } from './tarih';
+import { enUzunTesbihatSerisi, type TesbihatGunluk } from './tesbihat';
 
 /** Beş vaktin hepsi "kılındı" olarak işaretlenmiş gün. */
 export function tamGun(gunluk: GunlukDurum, gun: string): boolean {
@@ -55,7 +56,7 @@ export function enUzunSeri(gunluk: GunlukDurum): number {
   return enUzun;
 }
 
-export type RozetTuru = 'ilkKaza' | 'kaza' | 'seri' | 'borcBitti';
+export type RozetTuru = 'ilkKaza' | 'kaza' | 'seri' | 'tesbihat' | 'borcBitti';
 
 export interface Rozet {
   id: string;
@@ -66,15 +67,18 @@ export interface Rozet {
 
 export const KAZA_ESIKLERI = [10, 50, 100, 500, 1000, 5000] as const;
 export const SERI_ESIKLERI = [3, 7, 30, 40] as const;
+export const TESBIHAT_ESIKLERI = [7, 30, 40] as const;
 
 /** Tüm rozetler, kazanılmış olsun olmasın, sabit sırayla. */
-export function rozetler(kaza: KazaDurumu, gunluk: GunlukDurum): Rozet[] {
+export function rozetler(kaza: KazaDurumu, gunluk: GunlukDurum, tesbihat: TesbihatGunluk = {}): Rozet[] {
   const o = ozet(kaza);
   const seri = enUzunSeri(gunluk);
+  const tSeri = enUzunTesbihatSerisi(tesbihat);
   return [
     { id: 'ilkKaza', tur: 'ilkKaza', esik: 1, kazanildi: o.kilinan >= 1 },
     ...KAZA_ESIKLERI.map((esik) => ({ id: `kaza${esik}`, tur: 'kaza' as const, esik, kazanildi: o.kilinan >= esik })),
     ...SERI_ESIKLERI.map((esik) => ({ id: `seri${esik}`, tur: 'seri' as const, esik, kazanildi: seri >= esik })),
+    ...TESBIHAT_ESIKLERI.map((esik) => ({ id: `tesbihat${esik}`, tur: 'tesbihat' as const, esik, kazanildi: tSeri >= esik })),
     { id: 'borcBitti', tur: 'borcBitti', esik: 0, kazanildi: o.ilkBorc > 0 && o.kalan === 0 },
   ];
 }

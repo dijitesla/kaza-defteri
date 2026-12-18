@@ -3,11 +3,18 @@ import type { WidgetTaskHandlerProps } from 'react-native-android-widget';
 import { depolama } from '../depolama';
 import { kazaWidgetVerisi, widgetVerisi } from '../logic/widget';
 import type { Islem, KazaDurumu } from '../types';
+import { gununIcerigi } from '../logic/gunun';
+import { GununWidget } from './GununWidget';
 import { KazaWidget } from './KazaWidget';
 import { VakitWidget } from './VakitWidget';
 
 export const WIDGET_ADI = 'Vakitler';
 export const KAZA_WIDGET_ADI = 'Kaza';
+export const GUNUN_WIDGET_ADI = 'Gunun';
+
+export function guncelGununWidget() {
+  return <GununWidget icerik={gununIcerigi(new Date())} />;
+}
 
 export async function guncelWidget() {
   const ayarlar = await depolama.ayarlariOku();
@@ -27,12 +34,14 @@ export async function guncelKazaWidget(veri?: { kurulumTamam: boolean; kaza: Kaz
 
 export async function widgetGorevi(p: WidgetTaskHandlerProps): Promise<void> {
   const ad = p.widgetInfo.widgetName;
-  if (ad !== WIDGET_ADI && ad !== KAZA_WIDGET_ADI) return;
+  if (ad !== WIDGET_ADI && ad !== KAZA_WIDGET_ADI && ad !== GUNUN_WIDGET_ADI) return;
   switch (p.widgetAction) {
     case 'WIDGET_ADDED':
     case 'WIDGET_UPDATE':
     case 'WIDGET_RESIZED':
-      p.renderWidget(ad === WIDGET_ADI ? await guncelWidget() : await guncelKazaWidget());
+      p.renderWidget(
+        ad === WIDGET_ADI ? await guncelWidget() : ad === GUNUN_WIDGET_ADI ? guncelGununWidget() : await guncelKazaWidget(),
+      );
       break;
     default:
       break;

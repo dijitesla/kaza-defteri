@@ -174,8 +174,9 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | tesbihat.yeniden | Yeniden başla |
 | tesbihat.bugun | Bugün {n} tesbihat |
 | tesbihat.seri | {n} gündür tesbihat |
-| tesbihat.oneri | {Vakit} namazı kaydedildi. Tesbihat yapmak ister misin? |
+| tesbihat.oneri | {Vakit} namazı kaydedildi. Ardından tesbihat ya da bir kaza namazı? |
 | tesbihat.oneriDugme | Tesbihat yap |
+| tesbihat.kazaDugme | +1 {Vakit} kazası |
 
 ## Kaza orucu
 | Anahtar | Metin |
@@ -242,6 +243,8 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | widget.kazaAciklama | Kalan kaza namazı ve bugün kılınan |
 | widget.kalan | Kalan kaza |
 | widget.bugunKilinan | Bugün kılınan: {n} |
+| widget.gununEtiket | Günün ayeti ve hadisi |
+| widget.gununAciklama | Her gün değişen ayet, hadis, dua ya da esma |
 | widget.kurulumKaza | Kaza borcunu görmek için Kaza Defteri'ni aç ve kurulumu bitir. |
 
 ## Kur'an okuma
@@ -397,6 +400,7 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | rozet.kazaSayisi | {n} kaza |
 | rozet.seriRozet | {n} gün seri |
 | rozet.borcBitti | Borç bitti |
+| rozet.tesbihatRozet | {n} gün tesbihat |
 
 ## Bildirimler
 | Anahtar | Metin |
@@ -470,8 +474,8 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | ayar.kazaHatirlatmaAlt | Günlük hedefini tamamlamadığın günlerde saat 21:00'de. |
 | ayar.gununBildirimi | Günün ayeti ve hadisi |
 | ayar.gununBildirimiAlt | Her sabah saat 09:00'da günün kartını hatırlatır. |
-| ayar.tesbihatOner | Namazdan sonra tesbihat öner |
-| ayar.tesbihatOnerAlt | Bir vakte "Kıldım" deyince tesbihat düğmesi çıkar. |
+| ayar.tesbihatOner | Namazdan sonra tesbihat ve kaza öner |
+| ayar.tesbihatOnerAlt | Bir vakte "Kıldım" deyince tesbihat ve kaza düğmeleri çıkar. |
 | ayar.kapali | Kapalı |
 | ayar.izinYok | Bildirim izni kapalı. Hatırlatmalar gelmeyecek. |
 | ayar.izinVer | İzin ver |

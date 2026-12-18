@@ -72,7 +72,7 @@ describe('rozetler', () => {
     expect(kazanilan(kaza(0, 0), g)).toEqual(['seri3', 'seri7']);
   });
   it('sabit sırada 12 rozet', () => {
-    expect(rozetler(kaza(0, 0), {})).toHaveLength(12);
+    expect(rozetler(kaza(0, 0), {})).toHaveLength(15);
   });
 });
 
@@ -89,5 +89,14 @@ describe('özel hal günleri', () => {
   });
   it('yalnızca özel hal günleri seri değildir', () => {
     expect(enUzunSeri({ '2026-10-05': muaf, '2026-10-06': muaf })).toBe(0);
+  });
+});
+
+describe('tesbihat rozetleri', () => {
+  it('en uzun tesbihat serisine göre', () => {
+    const g: Record<string, number> = {};
+    for (let i = 1; i <= 8; i++) g[`2026-12-${String(i).padStart(2, '0')}`] = 1;
+    const r = rozetler(kaza(10, 10), {}, g).filter((x) => x.tur === 'tesbihat');
+    expect(r.map((x) => [x.esik, x.kazanildi])).toEqual([[7, true], [30, false], [40, false]]);
   });
 });

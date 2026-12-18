@@ -1,4 +1,7 @@
-import { useMemo } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
+import { depolama } from '../../depolama';
+import type { TesbihatGunluk } from '../../logic/tesbihat';
 import { DesenZemin } from '../../bilesenler/DesenZemin';
 import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -54,6 +57,12 @@ export default function Gecmis() {
   const bugun = gunAnahtari(simdi);
   const { islemler } = veri;
   const { paylas, katman } = usePaylasim();
+  const [tesbihat, setTesbihat] = useState<TesbihatGunluk>({});
+  useFocusEffect(
+    useCallback(() => {
+      depolama.tesbihatOku().then(setTesbihat).catch(() => {});
+    }, []),
+  );
   const o = ozet(veri.kaza);
   const geriAlinacak = geriAlinabilir(islemler);
   const yuzde = o.ilkBorc > 0 ? Math.min(100, Math.round((o.kilinan / o.ilkBorc) * 100)) : 0;
@@ -65,7 +74,7 @@ export default function Gecmis() {
   const seri = vakitSerisi(veri.gunluk, bugun);
   const enUzun = useMemo(() => enUzunSeri(veri.gunluk), [veri.gunluk]);
   const haftalar = haftalikOzet(islemler, veri.gunluk, simdi);
-  const rozetListesi = useMemo(() => rozetler(veri.kaza, veri.gunluk), [veri.kaza, veri.gunluk]);
+  const rozetListesi = useMemo(() => rozetler(veri.kaza, veri.gunluk, tesbihat), [veri.kaza, veri.gunluk, tesbihat]);
 
   const bolumler = useMemo(
     () => gunlereGore(islemler).map((g) => ({ gun: g.gun, data: g.islemler })),

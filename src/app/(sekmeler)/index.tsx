@@ -12,6 +12,7 @@ import { GokyuzuKarti } from '../../bilesenler/GokyuzuKarti';
 import { GunYayi } from '../../bilesenler/GunYayi';
 import { HadisKarti } from '../../bilesenler/HadisKarti';
 import { GununKarti } from '../../bilesenler/GununKarti';
+import { NamazSonrasiCubugu } from '../../bilesenler/NamazSonrasiCubugu';
 import { DINI_GUNLER } from '../../data/diniGunler';
 import { gununIcerigi } from '../../logic/gunun';
 import { gununTebrigi } from '../../logic/paylasim';
@@ -51,7 +52,7 @@ function cevapsizMetni(c: CevapsizVakit, bugun: string): string {
 }
 
 export default function Bugun() {
-  const { veri, vakitCevapla, geriAl, ozelHal, cevapKaldir, ramazanCevapla } = useVeri();
+  const { veri, vakitCevapla, geriAl, ozelHal, cevapKaldir, ramazanCevapla, kazaKil } = useVeri();
   const simdi = useSimdi();
   const { cubuk, goster, kapat } = useGeriAlCubugu();
   const { konum, dakikaDuzeltme, kurulumZamani } = veri.ayarlar;
@@ -363,13 +364,30 @@ export default function Bugun() {
         </ScrollView>
         {teklif && !cubuk ? (
           <View style={stil.cubukKap}>
-            <GeriAlCubugu
+            <NamazSonrasiCubugu
               metin={t('tesbihat.oneri', { Vakit: VAKIT_ADLARI[teklif] })}
-              dugmeMetni={t('tesbihat.oneriDugme')}
-              onGeriAl={() => {
-                setTeklif(null);
-                router.push({ pathname: '/zikirmatik', params: { mod: 'tesbihat' } });
-              }}
+              dugmeler={[
+                {
+                  metin: t('tesbihat.oneriDugme'),
+                  onPress: () => {
+                    setTeklif(null);
+                    router.push({ pathname: '/zikirmatik', params: { mod: 'tesbihat' } });
+                  },
+                },
+                ...(veri.kaza.kalan[teklif] > 0
+                  ? [
+                      {
+                        metin: t('tesbihat.kazaDugme', { Vakit: VAKIT_ADLARI[teklif] }),
+                        onPress: () => {
+                          const v = teklif;
+                          setTeklif(null);
+                          const id = kazaKil(v);
+                          if (id) goster(t('kaza.kaydedildi', { Vakit: VAKIT_ADLARI[v] }), id);
+                        },
+                      },
+                    ]
+                  : []),
+              ]}
             />
           </View>
         ) : null}

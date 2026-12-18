@@ -133,7 +133,7 @@ Not: Google'ın "Veri güvenliği formu için AdMob" belgesi güncel cevapları 
 ## Sürüm notu (1.3.0)
 ```
 <tr-TR>
-Yeni: her gün değişen Günün kartı (ayet, hadis, dua, esma) ve sabah hatırlatması; namazdan sonra tek dokunuşla tesbihat ve tesbihat serisi; kandil, bayram ve Cuma tebrik kartları; günün kartını ve aylık ilerlemeni görsel olarak paylaşma.
+Yeni: her gün değişen Günün kartı (ayet, hadis, dua, esma) ve sabah hatırlatması; namazdan sonra tek dokunuşla tesbihat ya da kaza, tesbihat serisi ve rozetleri; ana ekrana Günün kartı widget'ı; kandil, bayram ve Cuma tebrik kartları; günün kartını ve aylık ilerlemeni görsel olarak paylaşma.
 </tr-TR>
 ```
 

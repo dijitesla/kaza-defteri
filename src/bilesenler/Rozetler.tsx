@@ -10,6 +10,7 @@ const ROZET_SIMGESI: Record<Rozet['tur'], SimgeAdi> = {
   ilkKaza: 'onay',
   kaza: 'defter',
   seri: 'alev',
+  tesbihat: 'tespih',
   borcBitti: 'gunes',
 };
 
@@ -21,6 +22,8 @@ function rozetAdi(r: Rozet): string {
       return t('rozet.kazaSayisi', { n: sayiBicimle(r.esik) });
     case 'seri':
       return t('rozet.seriRozet', { n: r.esik });
+    case 'tesbihat':
+      return t('rozet.tesbihatRozet', { n: r.esik });
     case 'borcBitti':
       return t('rozet.borcBitti');
   }

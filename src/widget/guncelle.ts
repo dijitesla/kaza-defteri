@@ -9,4 +9,5 @@ export function widgetiYenile(veri?: { kurulumTamam: boolean; kaza: KazaDurumu; 
   const g = require('./gorev') as typeof import('./gorev');
   requestWidgetUpdate({ widgetName: g.WIDGET_ADI, renderWidget: () => g.guncelWidget() }).catch(() => {});
   requestWidgetUpdate({ widgetName: g.KAZA_WIDGET_ADI, renderWidget: () => g.guncelKazaWidget(veri) }).catch(() => {});
+  requestWidgetUpdate({ widgetName: g.GUNUN_WIDGET_ADI, renderWidget: () => g.guncelGununWidget() }).catch(() => {});
 }

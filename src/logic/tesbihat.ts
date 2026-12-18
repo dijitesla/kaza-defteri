@@ -25,6 +25,20 @@ export function tesbihatSerisi(d: TesbihatGunluk, bugun: string): number {
   return n;
 }
 
+/** Kayıtlardaki en uzun art arda tesbihat serisi. */
+export function enUzunTesbihatSerisi(d: TesbihatGunluk): number {
+  const gunler = Object.keys(d).filter((g) => d[g] > 0).sort();
+  let enUzun = 0;
+  let suren = 0;
+  let onceki: string | null = null;
+  for (const g of gunler) {
+    suren = onceki && gunEkle(onceki, 1) === g ? suren + 1 : 1;
+    enUzun = Math.max(enUzun, suren);
+    onceki = g;
+  }
+  return enUzun;
+}
+
 /** Kayıttan okunan veriyi doğrular. */
 export function tesbihatGunlugunuTamamla(x: unknown): TesbihatGunluk {
   if (typeof x !== 'object' || x === null || Array.isArray(x)) return {};

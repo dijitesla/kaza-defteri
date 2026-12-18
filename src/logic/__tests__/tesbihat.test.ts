@@ -1,4 +1,4 @@
-import { bugunkuTesbihat, tesbihatEkle, tesbihatGunlugunuTamamla, tesbihatSerisi } from '../tesbihat';
+import { enUzunTesbihatSerisi, bugunkuTesbihat, tesbihatEkle, tesbihatGunlugunuTamamla, tesbihatSerisi } from '../tesbihat';
 
 describe('tesbihat günlüğü', () => {
   it('ekleme ve bugünkü sayı', () => {
@@ -31,5 +31,13 @@ describe('tesbihat günlüğü', () => {
     expect(tesbihatGunlugunuTamamla({ '2026-12-18': 2, x: 1, '2026-12-17': -1, '2026-12-16': 1.5 })).toEqual({ '2026-12-18': 2 });
     expect(tesbihatGunlugunuTamamla(null)).toEqual({});
     expect(tesbihatGunlugunuTamamla([1])).toEqual({});
+  });
+});
+
+describe('enUzunTesbihatSerisi', () => {
+  it('kayıtlardaki en uzun art arda gün', () => {
+    expect(enUzunTesbihatSerisi({})).toBe(0);
+    expect(enUzunTesbihatSerisi({ '2026-12-01': 1, '2026-12-02': 1, '2026-12-04': 1, '2026-12-05': 1, '2026-12-06': 2 })).toBe(3);
+    expect(enUzunTesbihatSerisi({ '2026-12-31': 1, '2027-01-01': 1 })).toBe(2);
   });
 });
