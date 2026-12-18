@@ -359,6 +359,24 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | gunun.paylas | Paylaş |
 | gunun.okunus | Okunuşu |
 
+## Ramazan günlüğü
+| Anahtar | Metin |
+|---|---|
+| ramazanGunlugu.baslik | Ramazan günlüğü |
+| ramazanGunlugu.disinda | Ramazan günlüğü Ramazan ayında açılır. Oruç, teravih ve Kur'an okumanı gün gün burada görürsün. |
+| ramazanGunlugu.oruc | Oruç |
+| ramazanGunlugu.teravih | Teravih |
+| ramazanGunlugu.sayfa | Okunan sayfa |
+| ramazanGunlugu.kuran | Kur'an |
+| ramazanGunlugu.mukabele | Ramazan'da bir hatim |
+| ramazanGunlugu.mukabeleAlt | Ramazan boyunca her gün yaklaşık {n} sayfa okursan bayrama kadar bir hatim tamamlanır. |
+| ramazanGunlugu.mukabeleDurum | Bugüne kadar {okunan} sayfa okudun, plana göre {beklenen} sayfa. |
+| ramazanGunlugu.yolunda | Plana göre yolundasın. |
+| ramazanGunlugu.geride | Plana yetişmek için {n} sayfa daha. |
+| ramazanGunlugu.okumaya | Kur'an okumaya git |
+| ramazanGunlugu.gunler | Günler |
+| ramazanGunlugu.hatimHedef | Ramazan hedefi: günde {n} sayfa. Bugün {okunan} sayfa. |
+
 ## Esma öğrenme
 | Anahtar | Metin |
 |---|---|

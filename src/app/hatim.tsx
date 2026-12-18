@@ -9,6 +9,8 @@ import { gunAnahtari, gunEkle } from '../logic/tarih';
 import { t } from '../metinler';
 import { buyukSayi, olcu, renk, yaziTipi } from '../tema';
 import { useSimdi } from '../useSimdi';
+import { ramazanGunu } from '../logic/diniGun';
+import { mukabelePlani } from '../logic/ramazanGunlugu';
 
 const EKLE = [1, 5, 10, 20];
 const SAYFA = /^\d{1,3}$/;
@@ -63,6 +65,16 @@ export default function Hatim() {
           <Text style={stil.ozetMetin}>{t('hatim.hafta', { n: okunanSayfa(d, gunEkle(bugun, -6), bugun) })}</Text>
           <Text style={stil.ozetMetin}>{t('hatim.tamamlanan', { n: d.hatim })}</Text>
         </View>
+        {(() => {
+          const r = ramazanGunu(bugun);
+          if (!r) return null;
+          const p = mukabelePlani(r, bugun, d);
+          return (
+            <Text style={[stil.ozetMetin, { color: renk.altin }]}>
+              {t('ramazanGunlugu.hatimHedef', { n: p.gunlukHedef, okunan: p.bugunOkunan })}
+            </Text>
+          );
+        })()}
       </View>
 
       <Text style={stil.baslik}>{t('hatim.okudum')}</Text>

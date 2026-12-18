@@ -94,12 +94,21 @@ export function RamazanKarti({
             <Text style={stil.teravihAlt}>{t('ramazan.teravihSayi', { n: teravihSayi, toplam })}</Text>
           </View>
         </Pressable>
+      </View>
+      <View style={stil.baglantilar}>
         <Pressable
           onPress={() => router.push('/dualar?bolum=oruc')}
           accessibilityRole="link"
           style={({ pressed }) => [stil.dua, pressed && { opacity: 0.8 }]}
         >
           <Text style={stil.duaMetin}>{t('ramazan.iftarDuasi')} ›</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => router.push('/ramazan')}
+          accessibilityRole="link"
+          style={({ pressed }) => [stil.dua, pressed && { opacity: 0.8 }]}
+        >
+          <Text style={stil.duaMetin}>{t('ramazanGunlugu.baslik')} ›</Text>
         </Pressable>
       </View>
     </View>
@@ -148,6 +157,7 @@ const stil = StyleSheet.create({
   kutuDolu: { backgroundColor: renk.altin },
   teravihBaslik: { fontFamily: yaziTipi.kalin, fontSize: 14, color: renk.beyaz },
   teravihAlt: { fontFamily: yaziTipi.normal, fontSize: 12, color: renk.koyuUstuSoluk },
+  baglantilar: { flexDirection: 'row', justifyContent: 'space-between', marginTop: -6 },
   dua: { minHeight: olcu.dokunmaMin, justifyContent: 'center', paddingHorizontal: 4 },
   duaMetin: { fontFamily: yaziTipi.kalin, fontSize: 13, color: renk.altin },
 });
