@@ -18,7 +18,8 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  # AAB indirme kolaylığı için GitHub Release'e de yüklenir.
+  contents: write
 
 env:
   # Play Store derlemesinde gerçek AdMob reklam birimi kullanılır (src/reklam.ts).
@@ -98,6 +99,19 @@ jobs:
           AD="kaza-defteri-${SURUM}-${KOD}.aab"
           mv android/app/build/outputs/bundle/release/app-release.aab "$AD"
           echo "ad=$AD" >> "$GITHUB_OUTPUT"
+
+      - name: Release'e yükle
+        # Actions sayfasındaki artifact indirmesi bazı tarayıcılarda çalışmıyor; Release'ten doğrudan iner.
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: aab-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: Play Store AAB ${{ steps.aab.outputs.ad }}
+          body: |
+            Play Console'a yüklenecek imzalı paket. Telefona kurulmaz.
+            Dal: ${{ github.ref_name }}, commit: ${{ github.sha }}
+          prerelease: true
+          files: ${{ steps.aab.outputs.ad }}
 
       - name: AAB'yi sakla
         uses: actions/upload-artifact@v4
