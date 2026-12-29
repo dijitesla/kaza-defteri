@@ -13,7 +13,8 @@ export const KART_YUKSEKLIK = 1350;
 export type Kart =
   | { tur: 'gunun'; icerik: GununIcerigi }
   | { tur: 'tebrik'; tebrik: Tebrik }
-  | { tur: 'ilerleme'; ay: string; n: number };
+  | { tur: 'ilerleme'; ay: string; n: number }
+  | { tur: 'hafta'; vakit: number; kaza: number };
 
 // Kart her zaman koyu ve altın renkte (telefon temasından bağımsız).
 const GECE = '#1C2541';
@@ -179,6 +180,22 @@ function IlerlemeCizimi({ ay, n }: { ay: string; n: number }) {
   );
 }
 
+function HaftaCizimi({ vakit, kaza }: { vakit: number; kaza: number }) {
+  const metin = kaza > 0 ? t('paylasim.haftaKazali', { vakit, kaza }) : t('paylasim.hafta', { vakit });
+  const baslik = satirlaraBol(metin, 20, 4);
+  return (
+    <>
+      <Text x={540} y={500} fontSize={260} fontFamily={yaziTipi.baslik} fill={ALTIN} textAnchor="middle">
+        {String(vakit)}
+      </Text>
+      <Satirlar satirlar={baslik} y={660} boyut={70} renk={BEYAZ} font={yaziTipi.baslik} ortala ara={1.25} />
+      <Text x={540} y={660 + baslik.length * 88 + 50} fontSize={38} fontFamily={yaziTipi.normal} fill={SOLUK} textAnchor="middle">
+        {t('paylasim.ilerlemeAlt')}
+      </Text>
+    </>
+  );
+}
+
 /** Ekranda gösterilmeyen çizim; ref ile toDataURL çağrılır. */
 export const PaylasimCizimi = forwardRef<Svg, { kart: Kart; genislik: number }>(function PaylasimCizimi({ kart, genislik }, ref) {
   return (
@@ -187,6 +204,7 @@ export const PaylasimCizimi = forwardRef<Svg, { kart: Kart; genislik: number }>(
       {kart.tur === 'gunun' ? <GununCizimi c={kart.icerik} /> : null}
       {kart.tur === 'tebrik' ? <TebrikCizimi tb={kart.tebrik} /> : null}
       {kart.tur === 'ilerleme' ? <IlerlemeCizimi ay={kart.ay} n={kart.n} /> : null}
+      {kart.tur === 'hafta' ? <HaftaCizimi vakit={kart.vakit} kaza={kart.kaza} /> : null}
       <Imza />
     </Svg>
   );

@@ -1,6 +1,6 @@
 import { vakitHadisi } from '../hadis';
 import { varsayilanAyarlar } from '../depolama';
-import { bildirimCevabi, bildirimPlani, bildirimVerisiOku, PLAN_GUN_SAYISI, soruZamani } from '../bildirimPlani';
+import { bildirimCevabi, bildirimPlani, bildirimVerisiOku, EYLEM, HAFTA_SONU_SAATI, kazaBildirimiCevabi, PLAN_GUN_SAYISI, soruZamani } from '../bildirimPlani';
 import { gunOglesi, saatMetni } from '../tarih';
 import type { Vakit } from '../../types';
 import type { VakitAraligi } from '../vakitler';
@@ -27,6 +27,7 @@ const ayarlar = () => {
   a.bildirim.yaklasmaDakika = 0; // yeni bildirim türleri ayrı testlerde
   a.bildirim.cumaBildirimi = false;
   a.bildirim.aylikOzet = false;
+  a.bildirim.haftalikOzet = false;
   a.bildirim.gununBildirimi = false;
   return a;
 };
@@ -303,5 +304,71 @@ describe('Günün kartı bildirimi', () => {
     expect(l[0].govde.length).toBeLessThanOrEqual(140);
     expect(bildirimCevabi({}, l[0].veri, 'KILDIM')).toBeNull();
     expect(gunun(plan())).toHaveLength(0);
+  });
+});
+
+describe('haftalık özet bildirimi', () => {
+  // 2026-10-06 Salı; planın içindeki Pazar 2026-10-11.
+  const a = () => {
+    const x = ayarlar();
+    x.bildirim.vakitler = { sabah: false, ogle: false, ikindi: false, aksam: false, yatsi: false };
+    x.bildirim.haftalikOzet = true;
+    return x;
+  };
+
+  it('Pazar akşamı bir kez planlanır', () => {
+    const p = plan({ ayarlar: a() }).filter((b) => b.veri.tur === 'haftaSonu');
+    expect(p).toHaveLength(1);
+    expect(p[0].zaman).toEqual(new Date(2026, 9, 11, HAFTA_SONU_SAATI, 0));
+    expect(p[0].zaman.getDay()).toBe(0);
+    expect(p[0]).toMatchObject({ kategori: 'BILGI', baslik: 'Haftanın özeti' });
+  });
+
+  it('ayar kapalıysa planlanmaz', () => {
+    const x = a();
+    x.bildirim.haftalikOzet = false;
+    expect(plan({ ayarlar: x }).some((b) => b.veri.tur === 'haftaSonu')).toBe(false);
+  });
+
+  it('bildirim verisi okunur', () => {
+    expect(bildirimVerisiOku({ gun: '2026-10-11', vakit: 'aksam', tur: 'haftaSonu' })).toEqual({
+      gun: '2026-10-11',
+      vakit: 'aksam',
+      tur: 'haftaSonu',
+    });
+  });
+});
+
+describe('kaza hatırlatması "Kıldım" düğmesi', () => {
+  const kalan = { sabah: 3, ogle: 10, ikindi: 10, aksam: 2, yatsi: 0, vitir: 4 };
+  const veri = { gun: '2026-10-06', vakit: 'yatsi', tur: 'kaza' };
+
+  it('kaza hatırlatması KAZA kategorisiyle planlanır', () => {
+    const x = ayarlar();
+    x.gunlukHedef = 2;
+    const k = plan({ ayarlar: x }).filter((b) => b.veri.tur === 'kaza');
+    expect(k.length).toBeGreaterThan(0);
+    expect(k.every((b) => b.kategori === 'KAZA')).toBe(true);
+  });
+
+  it('en çok borcu olan vaktin kazası düşülür; eşitlikte önce gelen vakit', () => {
+    expect(kazaBildirimiCevabi(kalan, [], veri, EYLEM.kildim)).toEqual({ vakit: 'ogle', id: 'bildirim-kaza-2026-10-06' });
+  });
+
+  it('aynı bildirim iki kez işlenmez', () => {
+    const islem = { id: 'bildirim-kaza-2026-10-06', zaman: '', tur: 'kaza_kilindi' as const, vakit: 'ogle' as const, degisim: { ogle: -1 } };
+    expect(kazaBildirimiCevabi(kalan, [islem], veri, EYLEM.kildim)).toBeNull();
+  });
+
+  it('borç yoksa, başka düğme ya da başka bildirimse bir şey yapılmaz', () => {
+    const sifir = { sabah: 0, ogle: 0, ikindi: 0, aksam: 0, yatsi: 0, vitir: 0 };
+    expect(kazaBildirimiCevabi(sifir, [], veri, EYLEM.kildim)).toBeNull();
+    expect(kazaBildirimiCevabi(kalan, [], veri, 'expo.modules.notifications.actions.DEFAULT')).toBeNull();
+    expect(kazaBildirimiCevabi(kalan, [], { ...veri, tur: 'soru' }, EYLEM.kildim)).toBeNull();
+    expect(kazaBildirimiCevabi(kalan, [], 'bozuk', EYLEM.kildim)).toBeNull();
+  });
+
+  it('soru bildirimlerinin cevabı kaza düğmesinden etkilenmez', () => {
+    expect(bildirimCevabi({}, veri, EYLEM.kildim)).toBeNull();
   });
 });

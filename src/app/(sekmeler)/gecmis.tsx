@@ -21,12 +21,14 @@ import {
   gunlereGore,
   haftaBasi,
   haftalikOzet,
+  haftaninOzeti,
   islemAciklamasi,
   ozet,
 } from '../../logic/islemler';
 import { sayiBicimle } from '../../logic/kazaHesap';
 import { enUzunSeri, rozetler, vakitSerisi } from '../../logic/rozetler';
-import { bitisTarihi } from '../../logic/hedef';
+import { bitisTarihi, gercekHiz } from '../../logic/hedef';
+import { HaftaOzetiKarti } from '../../bilesenler/HaftaOzetiKarti';
 import { ayYilMetni, gunAnahtari, gunAyMetni, gunEkle, saatMetni } from '../../logic/tarih';
 import { t } from '../../metinler';
 import { buyukSayi, olcu, renk, yaziTipi } from '../../tema';
@@ -71,6 +73,8 @@ export default function Gecmis() {
   const buAy = donemdeKilinan(islemler, ayBasi(simdi), yarin);
 
   const bitis = bitisTarihi(o.kalan, veri.ayarlar.gunlukHedef, simdi);
+  const hiz = gercekHiz(islemler, o.kalan, simdi, veri.ayarlar.kurulumZamani);
+  const hafta = haftaninOzeti(islemler, veri.gunluk, tesbihat, simdi);
   const seri = vakitSerisi(veri.gunluk, bugun);
   const enUzun = useMemo(() => enUzunSeri(veri.gunluk), [veri.gunluk]);
   const haftalar = haftalikOzet(islemler, veri.gunluk, simdi);
@@ -101,7 +105,10 @@ export default function Gecmis() {
                 <OzetSatiri etiket={t('gecmis.ilkBorc')} sayi={o.ilkBorc} />
                 <OzetSatiri etiket={t('gecmis.kilinan')} sayi={o.kilinan} vurgu />
                 <OzetSatiri etiket={t('gecmis.kalan')} sayi={o.kalan} />
-                {bitis ? <Text style={stil.bitis}>{t('bugun.bitisTahmini', { tarih: ayYilMetni(bitis) })}</Text> : null}
+                {bitis ? (
+                  <Text style={stil.bitis}>{t('bugun.bitisTahmini', { n: veri.ayarlar.gunlukHedef, tarih: ayYilMetni(bitis) })}</Text>
+                ) : null}
+                {hiz ? <Text style={stil.bitis}>{t('bugun.bitisGercek', { g: hiz.gunSayisi, tarih: ayYilMetni(hiz.tarih) })}</Text> : null}
               </View>
             </View>
 
@@ -110,6 +117,7 @@ export default function Gecmis() {
               <Donem etiket={t('gecmis.buAy')} sayi={buAy} />
             </View>
 
+            <HaftaOzetiKarti o={hafta} onPaylas={() => paylas({ tur: 'hafta', vakit: hafta.vakit, kaza: hafta.kaza })} />
             <HaftalikGrafik haftalar={haftalar} />
             <AylikOzetKarti islemler={islemler} gunluk={veri.gunluk} bugun={bugun} onPaylas={(ay, n) => paylas({ tur: 'ilerleme', ay, n })} />
             <TakvimKarti gunluk={veri.gunluk} bugun={bugun} ozelHal={veri.ayarlar.ozelGun.acik} />

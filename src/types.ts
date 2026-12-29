@@ -40,6 +40,8 @@ export interface Ayarlar {
     gununBildirimi: boolean;
     // Android: bildirim çubuğunda sıradaki vakit ve geri sayım.
     kaliciVakit: boolean;
+    // Sürüm 1.5: Pazar akşamı haftalık özet hatırlatması.
+    haftalikOzet: boolean;
   };
   dakikaDuzeltme: Record<Vakit, number>; // -10..+10
   // Günde kaç kaza kılınması hedefleniyor; 0 = hedef yok. Bitiş tarihi tahmini buna göre. (Sürüm 1.3)

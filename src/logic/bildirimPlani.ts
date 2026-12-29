@@ -2,7 +2,8 @@
 import { ayinSonGunu } from './aylikOzet';
 import { gununIcerigi, kisalt } from './gunun';
 import { t, VAKIT_ADLARI } from '../metinler';
-import type { Ayarlar, GunlukDurum, Vakit } from '../types';
+import type { Ayarlar, GunlukDurum, Islem, KazaVakit, Vakit } from '../types';
+import { enCokBorcluVakit } from './islemler';
 import { VAKITLER } from '../types';
 import { bugunkuGunler, ramazanGunu } from './diniGun';
 import { vakitHadisi } from './hadis';
@@ -12,9 +13,12 @@ import type { VakitAraligi } from './vakitler';
 /** Bugünden itibaren kaç gün planlanır (iOS'ta bekleyen bildirim sınırı 64). */
 export const PLAN_GUN_SAYISI = 6;
 
-export type BildirimTuru = 'giris' | 'soru' | 'yaklasma' | 'sahur' | 'dinigun' | 'cuma' | 'kaza' | 'aySonu' | 'gunun';
-/** GIRIS ve SORU düğmelidir; BILGI yalnızca bilgi verir (vakit yaklaşıyor, sahur, dini gün). */
-export type Kategori = 'GIRIS' | 'SORU' | 'BILGI';
+export type BildirimTuru = 'giris' | 'soru' | 'yaklasma' | 'sahur' | 'dinigun' | 'cuma' | 'kaza' | 'aySonu' | 'gunun' | 'haftaSonu';
+/**
+ * GIRIS ve SORU düğmelidir; KAZA kaza hatırlatmasıdır ("Kıldım" bir kaza düşer);
+ * BILGI yalnızca bilgi verir (vakit yaklaşıyor, sahur, dini gün).
+ */
+export type Kategori = 'GIRIS' | 'SORU' | 'KAZA' | 'BILGI';
 
 /** Bildirim düğmelerinin kimlikleri. */
 export const EYLEM = { kildim: 'KILDIM', kilamadim: 'KILAMADIM', sonra: 'SONRA' } as const;
@@ -44,6 +48,8 @@ export const CUMA_ONCE_DK = 60;
 export const KAZA_HATIRLATMA_SAATI = 21;
 /** Aylık özet hatırlatması ayın son günü bu saatte. */
 export const AY_SONU_SAATI = 20;
+/** Haftalık özet hatırlatması Pazar günü bu saatte. */
+export const HAFTA_SONU_SAATI = 19;
 /** Günün kartı bildirimi her sabah bu saatte. */
 export const GUNUN_SAATI = 9;
 const GUNUN_ETIKETI = { ayet: 'gunun.ayet', hadis: 'gunun.hadis', dua: 'gunun.dua', esma: 'gunun.esma' } as const;
@@ -202,7 +208,7 @@ export function bildirimPlani(g: PlanGirdisi): PlanliBildirim[] {
       liste.push({
         id: bildirimId(gun, 'yatsi', 'kaza'),
         zaman,
-        kategori: 'BILGI',
+        kategori: 'KAZA',
         baslik: t('bildirim.kazaBaslik'),
         govde: t('bildirim.kazaGovde', { n: hedef }),
         veri: { gun, vakit: 'yatsi', tur: 'kaza' },
@@ -219,6 +225,18 @@ export function bildirimPlani(g: PlanGirdisi): PlanliBildirim[] {
         baslik: c.baslik ? `${t(GUNUN_ETIKETI[c.tur])}: ${c.baslik}` : t(GUNUN_ETIKETI[c.tur]),
         govde: kisalt(c.metin, 140),
         veri: { gun, vakit: 'sabah', tur: 'gunun' },
+      });
+    }
+    if (bildirim.haftalikOzet && gunOglesi(gun).getDay() === 0) {
+      const zaman = gunOglesi(gun);
+      zaman.setHours(HAFTA_SONU_SAATI, 0, 0, 0);
+      liste.push({
+        id: bildirimId(gun, 'aksam', 'haftaSonu'),
+        zaman,
+        kategori: 'BILGI',
+        baslik: t('bildirim.haftaSonuBaslik'),
+        govde: t('bildirim.haftaSonuGovde'),
+        veri: { gun, vakit: 'aksam', tur: 'haftaSonu' },
       });
     }
     if (bildirim.aylikOzet && ayinSonGunu(gun)) {
@@ -257,7 +275,7 @@ export function bildirimVerisiOku(x: unknown): BildirimVerisi | null {
   const v = x as Record<string, unknown>;
   if (typeof v.gun !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v.gun)) return null;
   if (!VAKITLER.includes(v.vakit as Vakit)) return null;
-  if (!['giris', 'soru', 'yaklasma', 'sahur', 'dinigun', 'cuma', 'kaza', 'aySonu', 'gunun'].includes(v.tur as string)) return null;
+  if (!['giris', 'soru', 'yaklasma', 'sahur', 'dinigun', 'cuma', 'kaza', 'aySonu', 'gunun', 'haftaSonu'].includes(v.tur as string)) return null;
   return { gun: v.gun, vakit: v.vakit as Vakit, tur: v.tur as BildirimTuru };
 }
 
@@ -279,4 +297,23 @@ export function bildirimCevabi(
   const mevcut = gunluk[v.gun]?.[v.vakit];
   if (mevcut && mevcut !== 'cevapsiz') return null;
   return { gun: v.gun, vakit: v.vakit, cevap };
+}
+
+/**
+ * Kaza hatırlatmasındaki "Kıldım": en çok borcu olan vaktin bir kazası düşülür.
+ * İşlem kimliği bildirimin gününden gelir; aynı bildirim iki kez işlenirse (uygulama açılışında
+ * son cevap yeniden okunur) ikinci kez düşülmez. Borç yoksa ya da başka bir düğmeyse null.
+ */
+export function kazaBildirimiCevabi(
+  kalan: Record<KazaVakit, number>,
+  islemler: Islem[],
+  veri: unknown,
+  eylem: string,
+): { vakit: KazaVakit; id: string } | null {
+  const v = bildirimVerisiOku(veri);
+  if (!v || v.tur !== 'kaza' || eylem !== EYLEM.kildim) return null;
+  const id = `bildirim-kaza-${v.gun}`;
+  if (islemler.some((i) => i.id === id)) return null;
+  const vakit = enCokBorcluVakit(kalan);
+  return vakit ? { vakit, id } : null;
 }

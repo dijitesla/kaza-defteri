@@ -1,3 +1,4 @@
+import type { Islem } from '../../types';
 import { varsayilanAyarlar, varsayilanKaza } from '../depolama';
 import {
   ayBasi,
@@ -8,6 +9,8 @@ import {
   gunlereGore,
   haftaBasi,
   haftalikOzet,
+  haftaninOzeti,
+  enCokBorcluVakit,
   islemAciklamasi,
   kazaDuzelt,
   kazaKil,
@@ -358,5 +361,36 @@ describe('ramazanCevapla', () => {
   it('cevaplanmış gün için null', () => {
     const d = ramazanCevapla(durum(), '2027-02-10', 'tuttu', SIMDI, 'r')!;
     expect(ramazanCevapla(d, '2027-02-10', 'tutamadi', SIMDI, 'x')).toBeNull();
+  });
+});
+
+describe('haftaninOzeti', () => {
+  // 2026-10-08 Perşembe; hafta 5–11 Ekim.
+  const simdi = new Date(2026, 9, 8, 15);
+  const kaza = (id: string, d: Date): Islem => ({ id, zaman: d.toISOString(), tur: 'kaza_kilindi', vakit: 'ogle', degisim: { ogle: -1 } });
+  const tam = { sabah: 'kilindi', ogle: 'kilindi', ikindi: 'kilindi', aksam: 'kilindi', yatsi: 'kilindi' } as const;
+
+  it('Pazartesi–Pazar aralığındaki vakit, kaza, tam gün ve tesbihat günü', () => {
+    const o = haftaninOzeti(
+      [kaza('a', new Date(2026, 9, 5, 0, 5)), kaza('b', new Date(2026, 9, 8)), kaza('c', new Date(2026, 9, 4, 23, 59))],
+      { '2026-10-05': tam, '2026-10-06': { sabah: 'kilindi', ogle: 'kilinamadi' }, '2026-10-04': tam },
+      { '2026-10-05': 2, '2026-10-07': 1, '2026-10-12': 3 },
+      simdi,
+    );
+    expect(o.bas).toEqual(new Date(2026, 9, 5));
+    expect(o.son).toEqual(new Date(2026, 9, 11));
+    expect(o).toMatchObject({ vakit: 6, kaza: 2, tamGun: 1, tesbihatGunu: 2 });
+  });
+
+  it('boş hafta', () => {
+    expect(haftaninOzeti([], {}, {}, simdi)).toMatchObject({ vakit: 0, kaza: 0, tamGun: 0, tesbihatGunu: 0 });
+  });
+});
+
+describe('enCokBorcluVakit', () => {
+  it('en çok borcu olan vakit; eşitlikte önce gelen', () => {
+    expect(enCokBorcluVakit({ sabah: 1, ogle: 5, ikindi: 5, aksam: 0, yatsi: 2, vitir: 5 })).toBe('ogle');
+    expect(enCokBorcluVakit({ sabah: 0, ogle: 0, ikindi: 0, aksam: 0, yatsi: 0, vitir: 1 })).toBe('vitir');
+    expect(enCokBorcluVakit({ sabah: 0, ogle: 0, ikindi: 0, aksam: 0, yatsi: 0, vitir: 0 })).toBeNull();
   });
 });

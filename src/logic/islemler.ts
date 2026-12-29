@@ -410,3 +410,52 @@ export function haftalikOzet(islemler: Islem[], gunluk: GunlukDurum, simdi: Date
   }
   return sonuc;
 }
+
+export interface HaftaninOzeti {
+  bas: Date; // Pazartesi 00:00
+  son: Date; // Pazar (gösterim için)
+  vakit: number; // "kıldım" işaretlenen günlük vakit
+  kaza: number; // kılınıp geri alınmamış kaza namazı
+  tesbihatGunu: number; // tesbihat yapılan gün
+  tamGun: number; // beş vaktin de kılındığı gün
+}
+
+/** İçinde bulunulan haftanın (Pazartesi–Pazar) özeti; haftalık özet kartı ve paylaşım için. */
+export function haftaninOzeti(
+  islemler: Islem[],
+  gunluk: GunlukDurum,
+  tesbihat: Record<string, number>,
+  simdi: Date,
+): HaftaninOzeti {
+  const bas = haftaBasi(simdi);
+  const sonraki = new Date(bas.getFullYear(), bas.getMonth(), bas.getDate() + 7);
+  let vakit = 0;
+  let tesbihatGunu = 0;
+  let tamGun = 0;
+  for (let g = 0; g < 7; g++) {
+    const gun = gunAnahtari(new Date(bas.getFullYear(), bas.getMonth(), bas.getDate() + g, 12));
+    const d = gunluk[gun] ?? {};
+    const kilinan = Object.values(d).filter((x) => x === 'kilindi').length;
+    vakit += kilinan;
+    if (kilinan === 5) tamGun++;
+    if ((tesbihat[gun] ?? 0) > 0) tesbihatGunu++;
+  }
+  return {
+    bas,
+    son: new Date(bas.getFullYear(), bas.getMonth(), bas.getDate() + 6),
+    vakit,
+    kaza: donemdeKilinan(islemler, bas, sonraki),
+    tesbihatGunu,
+    tamGun,
+  };
+}
+
+/**
+ * Kaza hatırlatmasındaki "Kıldım" düğmesi hangi vaktin kazasını düşer: en çok borcu olan vakit
+ * (eşitlikte sabahtan yatsıya, sonra vitir). Borç yoksa null.
+ */
+export function enCokBorcluVakit(kalan: Record<KazaVakit, number>): KazaVakit | null {
+  let secilen: KazaVakit | null = null;
+  for (const v of KAZA_VAKITLERI) if (kalan[v] > 0 && (secilen === null || kalan[v] > kalan[secilen])) secilen = v;
+  return secilen;
+}

@@ -91,7 +91,8 @@ Translation of docs/METINLER.md. Same keys and the same `{variables}`. Missing k
 | bugun.ozelHalDugme | Period |
 | bugun.hedefIlerleme | Today {n} / {hedef} |
 | bugun.hedefTamam | Today's goal reached |
-| bugun.bitisTahmini | At this pace you'll finish in {tarih} |
+| bugun.bitisTahmini | At {n} a day: {tarih} |
+| bugun.bitisGercek | At your pace of the last {g} days: {tarih} |
 | namaz.baslik | Today's prayers |
 | namaz.ipucu | Tap a prayer when you've prayed it |
 | namaz.tamam | All five prayers done today. May Allah accept them. |
@@ -139,6 +140,12 @@ Translation of docs/METINLER.md. Same keys and the same `{variables}`. Missing k
 | gecmis.haftalikKaza | Missed prayers made up |
 | gecmis.haftalikVakit | Daily prayers prayed |
 | gecmis.haftaEtiket | Week of {tarih} |
+| gecmis.haftaOzet | This week |
+| gecmis.haftaAralik | {bas} – {son} |
+| gecmis.haftaVakit | Daily prayers prayed |
+| gecmis.haftaKaza | Missed prayers made up |
+| gecmis.haftaTesbihat | Days with tasbih |
+| gecmis.haftaTamGun | Days with all five prayers |
 | gecmis.tamamlandi | {n}% done |
 | gecmis.aylik | Monthly summary |
 | gecmis.aylikKaza | Made up |
@@ -406,6 +413,9 @@ Translation of docs/METINLER.md. Same keys and the same `{variables}`. Missing k
 | paylasim.ilerleme | I made up {n} missed prayers in {ay} |
 | paylasim.ilerlemeAlt | I track my missed prayers with Kaza Defteri. |
 | paylasim.ilerlemeDugme | Share your progress |
+| paylasim.hafta | This week I prayed {vakit} daily prayers |
+| paylasim.haftaKazali | This week I prayed {vakit} daily prayers and made up {kaza} missed prayers |
+| paylasim.haftaDugme | Share your week |
 | tebrik.mubarek | Blessed {ad} |
 | tebrik.kandilAlt | May your prayers be accepted. |
 | tebrik.bayramAlt | Wishing you many peaceful Eids. |
@@ -472,6 +482,8 @@ Translation of docs/METINLER.md. Same keys and the same `{variables}`. Missing k
 | bildirim.kazaGovde | Today's goal is {n} missed prayers. You can still pray them before the day ends. |
 | bildirim.aySonuBaslik | The month is ending |
 | bildirim.aySonuGovde | See how many missed prayers you made up this month in History. |
+| bildirim.haftaSonuBaslik | Your week |
+| bildirim.haftaSonuGovde | See how many prayers you prayed and made up this week in History. |
 | bildirim.gununBaslik | {baslik} |
 | bildirim.kanalKalici | Next prayer |
 | kalici.baslik | Next: {vakit} {saat} |
@@ -512,6 +524,8 @@ Translation of docs/METINLER.md. Same keys and the same `{variables}`. Missing k
 | ayar.kazaHatirlatma | Make-up goal reminder |
 | ayar.aylikOzet | End-of-month summary |
 | ayar.aylikOzetAlt | Reminds you of the month's summary at 20:00 on the last day. |
+| ayar.haftalikOzet | Weekly summary |
+| ayar.haftalikOzetAlt | Reminds you of the week's summary on Sunday at 19:00. |
 | ayar.kazaHatirlatmaAlt | At 21:00 on days you haven't reached your goal. |
 | ayar.kaliciVakit | Next prayer in the notification bar |
 | ayar.kaliciVakitAlt | The next prayer and the time left are always shown in the notification bar. |

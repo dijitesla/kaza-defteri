@@ -4,7 +4,7 @@ import { AppState } from 'react-native';
 import { bildirimleriPlanla } from './bildirimler';
 import { widgetiYenile } from './widget/guncelle';
 import { depolama } from './depolama';
-import { bildirimCevabi } from './logic/bildirimPlani';
+import { bildirimCevabi, kazaBildirimiCevabi } from './logic/bildirimPlani';
 import type { HesapGirdisi } from './logic/kazaHesap';
 import { cevabiKaldir, ozelHalGunu } from './logic/gunluk';
 import * as islem from './logic/islemler';
@@ -39,7 +39,8 @@ interface VeriIslemleri {
   /** Son işlemi geri alır; beklenenId verilirse yalnızca o işlem sıradaysa. */
   geriAl: (beklenenId?: string) => boolean;
   /** Bildirim düğmesi cevabını kaydeder (zaten cevaplanmış vakit için bir şey yapmaz). */
-  bildirimCevabiIsle: (bildirimVerisi: unknown, eylem: string) => void;
+  /** Bildirim düğmesi cevabını kaydeder. Kaza hatırlatmasından kaza kılındıysa vakti döner. */
+  bildirimCevabiIsle: (bildirimVerisi: unknown, eylem: string) => KazaVakit | null;
   /** Bildirimleri iptal edip yeniden planlar. */
   bildirimleriYenile: () => void;
   /** Ayarları değiştirir, kaydeder ve bildirimleri yeniden planlar. */
@@ -237,11 +238,21 @@ export function VeriSaglayici({ children }: { children: (hazir: boolean) => Reac
   const bildirimCevabiIsle = useCallback(
     (bildirimVerisi: unknown, eylem: string) => {
       const v = son.current;
-      if (!v) return;
+      if (!v) return null;
+      const k = kazaBildirimiCevabi(v.kaza.kalan, v.islemler, bildirimVerisi, eylem);
+      if (k) {
+        const yeni = islem.kazaKil(v, k.vakit, new Date(), k.id);
+        if (yeni) {
+          uygula(yeni);
+          return k.vakit;
+        }
+        return null;
+      }
       const c = bildirimCevabi(v.gunluk, bildirimVerisi, eylem);
       if (c) vakitCevapla(c.gun, c.vakit, c.cevap);
+      return null;
     },
-    [vakitCevapla],
+    [vakitCevapla, uygula],
   );
 
   const ayarlariGuncelle = useCallback(

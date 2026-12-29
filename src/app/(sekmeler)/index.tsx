@@ -31,7 +31,7 @@ import { teravihDegistir, teravihSayisi, type TeravihDurumu } from '../../logic/
 import { ReklamBandi } from '../../bilesenler/ReklamBandi';
 import { enYakinDiniGun, gunFarki, ramazanGunu } from '../../logic/diniGun';
 import { cevapsizVakitler, ozelHalVar, yayDurumu, type CevapsizVakit } from '../../logic/gunluk';
-import { bitisTarihi, hedefIlerlemesi } from '../../logic/hedef';
+import { bitisTarihi, gercekHiz, hedefIlerlemesi } from '../../logic/hedef';
 import { donemdeKilinan, orucOzeti, toplam } from '../../logic/islemler';
 import { sayiBicimle } from '../../logic/kazaHesap';
 import { ayYilMetni, gunAnahtari, gunAyMetni, gunEkle, gunOglesi, cumleIci, saatMetni, uzunTarihMetni } from '../../logic/tarih';
@@ -160,6 +160,7 @@ export default function Bugun() {
   const yarin = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + 1);
   const ilerleme = hedefIlerlemesi(donemdeKilinan(veri.islemler, gunBasi, yarin), hedef);
   const bitis = bitisTarihi(kalanKaza, hedef, simdi);
+  const hiz = gercekHiz(veri.islemler, kalanKaza, simdi, kurulumZamani);
   const oruc = orucOzeti(veri.kaza);
   const ozelHalAcik = veri.ayarlar.ozelGun.acik;
   const ramazan = ramazanGunu(bugun);
@@ -283,8 +284,13 @@ export default function Bugun() {
                     <Text style={[stil.hedefMetin, ilerleme.tamam && { color: renk.onay }]}>
                       {ilerleme.tamam ? t('bugun.hedefTamam') : t('bugun.hedefIlerleme', { n: ilerleme.kilinan, hedef })}
                     </Text>
-                    {bitis ? <Text style={stil.bitis}>{t('bugun.bitisTahmini', { tarih: ayYilMetni(bitis) })}</Text> : null}
+                    {bitis ? <Text style={stil.bitis}>{t('bugun.bitisTahmini', { n: hedef, tarih: ayYilMetni(bitis) })}</Text> : null}
                   </View>
+                ) : null}
+                {hiz && kalanKaza > 0 ? (
+                  <Text style={[stil.bitis, { marginTop: hedef > 0 ? 0 : 4 }]}>
+                    {t('bugun.bitisGercek', { g: hiz.gunSayisi, tarih: ayYilMetni(hiz.tarih) })}
+                  </Text>
                 ) : null}
               </View>
               <Pressable

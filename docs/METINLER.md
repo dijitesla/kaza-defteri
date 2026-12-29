@@ -91,7 +91,8 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | bugun.ozelHalDugme | Özel hal |
 | bugun.hedefIlerleme | Bugün {n} / {hedef} |
 | bugun.hedefTamam | Bugünkü hedef tamam |
-| bugun.bitisTahmini | Bu hızla {tarih} tamamlanır |
+| bugun.bitisTahmini | Günde {n} kaza ile: {tarih} |
+| bugun.bitisGercek | Son {g} günkü hızınla: {tarih} |
 | namaz.baslik | Bugünün namazları |
 | namaz.ipucu | Kıldığın vakte dokun |
 | namaz.tamam | Bugünkü beş vakit tamam. Allah kabul etsin. |
@@ -139,6 +140,12 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | gecmis.haftalikKaza | Kılınan kaza |
 | gecmis.haftalikVakit | Kılınan vakit |
 | gecmis.haftaEtiket | {tarih} haftası |
+| gecmis.haftaOzet | Bu hafta |
+| gecmis.haftaAralik | {bas} – {son} |
+| gecmis.haftaVakit | Kılınan vakit |
+| gecmis.haftaKaza | Kılınan kaza |
+| gecmis.haftaTesbihat | Tesbihat yapılan gün |
+| gecmis.haftaTamGun | Beş vaktin tamam olduğu gün |
 | gecmis.tamamlandi | %{n} tamamlandı |
 | gecmis.aylik | Aylık özet |
 | gecmis.aylikKaza | Kılınan kaza |
@@ -406,6 +413,9 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | paylasim.ilerleme | {ay} ayında {n} kaza namazı kıldım |
 | paylasim.ilerlemeAlt | Kaza borcumu Kaza Defteri ile takip ediyorum. |
 | paylasim.ilerlemeDugme | İlerlemeni paylaş |
+| paylasim.hafta | Bu hafta {vakit} vakit namaz kıldım |
+| paylasim.haftaKazali | Bu hafta {vakit} vakit namaz ve {kaza} kaza namazı kıldım |
+| paylasim.haftaDugme | Haftanı paylaş |
 | tebrik.mubarek | {ad} mübarek olsun |
 | tebrik.kandilAlt | Dualarınızın kabul olması dileğiyle. |
 | tebrik.bayramAlt | Nice huzurlu bayramlara. |
@@ -472,6 +482,8 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | bildirim.kazaGovde | Bugünkü hedefin {n} kaza namazı. Gün bitmeden kılabilirsin. |
 | bildirim.aySonuBaslik | Ay bitiyor |
 | bildirim.aySonuGovde | Bu ay kaç kaza kıldığına ve namazlarına Geçmiş ekranından bakabilirsin. |
+| bildirim.haftaSonuBaslik | Haftanın özeti |
+| bildirim.haftaSonuGovde | Bu hafta kaç vakit ve kaza kıldığına Geçmiş ekranından bakabilirsin. |
 | bildirim.gununBaslik | {baslik} |
 | bildirim.kanalKalici | Sıradaki vakit |
 | kalici.baslik | Sıradaki: {vakit} {saat} |
@@ -512,6 +524,8 @@ Kurallar: sade Türkçe, "sen" hitabı, saygılı ve sakin ton. Uygulama hüküm
 | ayar.kazaHatirlatma | Kaza hedefi hatırlatması |
 | ayar.aylikOzet | Ay sonu özeti |
 | ayar.aylikOzetAlt | Ayın son günü saat 20:00'de ayın özetini hatırlatır. |
+| ayar.haftalikOzet | Haftalık özet |
+| ayar.haftalikOzetAlt | Pazar günü saat 19:00'da haftanın özetini hatırlatır. |
 | ayar.kazaHatirlatmaAlt | Günlük hedefini tamamlamadığın günlerde saat 21:00'de. |
 | ayar.kaliciVakit | Bildirim çubuğunda sıradaki vakit |
 | ayar.kaliciVakitAlt | Sıradaki vakit ve kalan süre bildirim çubuğunda hep görünür. |

@@ -61,6 +61,7 @@ export function varsayilanAyarlar(): Ayarlar {
       aylikOzet: true,
       gununBildirimi: true,
       kaliciVakit: true,
+      haftalikOzet: true,
     },
     dakikaDuzeltme: { sabah: 0, ogle: 0, ikindi: 0, aksam: 0, yatsi: 0 },
     gunlukHedef: 0,

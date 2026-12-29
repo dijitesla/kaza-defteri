@@ -58,6 +58,10 @@ export function bildirimleriHazirla(): Promise<void> {
         dugme(EYLEM.kilamadim, t('bildirim.dugmeKilamadim'), true),
         dugme(EYLEM.sonra, t('bildirim.dugmeSonra'), false),
       ]);
+      // Kaza hatırlatması: "Kıldım" en çok borcu olan vaktin bir kazasını düşer (uygulama açılır).
+      await Notifications.setNotificationCategoryAsync('KAZA', [
+        dugme(EYLEM.kildim, t('bildirim.dugmeKildim'), true),
+      ]);
     })().catch(() => {
       hazirlik = null;
     });

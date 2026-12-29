@@ -91,7 +91,8 @@
 | bugun.ozelHalDugme | Periode |
 | bugun.hedefIlerleme | Heute {n} / {hedef} |
 | bugun.hedefTamam | Tagesziel erreicht |
-| bugun.bitisTahmini | In diesem Tempo fertig im {tarih} |
+| bugun.bitisTahmini | Mit {n} pro Tag: {tarih} |
+| bugun.bitisGercek | Im Tempo der letzten {g} Tage: {tarih} |
 | namaz.baslik | Heutige Gebete |
 | namaz.ipucu | Tippe auf ein Gebet, wenn du es gebetet hast |
 | namaz.tamam | Alle fünf Gebete heute erledigt. Möge Allah sie annehmen. |
@@ -139,6 +140,12 @@
 | gecmis.haftalikKaza | Nachgeholte Gebete |
 | gecmis.haftalikVakit | Gebetete Tagesgebete |
 | gecmis.haftaEtiket | Woche vom {tarih} |
+| gecmis.haftaOzet | Diese Woche |
+| gecmis.haftaAralik | {bas} – {son} |
+| gecmis.haftaVakit | Gebetete Tagesgebete |
+| gecmis.haftaKaza | Nachgeholte Gebete |
+| gecmis.haftaTesbihat | Tage mit Tasbih |
+| gecmis.haftaTamGun | Tage mit allen fünf Gebeten |
 | gecmis.tamamlandi | {n} % geschafft |
 | gecmis.aylik | Monatsübersicht |
 | gecmis.aylikKaza | Nachgeholt |
@@ -406,6 +413,9 @@
 | paylasim.ilerleme | Im {ay} habe ich {n} Gebete nachgeholt |
 | paylasim.ilerlemeAlt | Ich verfolge meine Nachholgebete mit Kaza Defteri. |
 | paylasim.ilerlemeDugme | Fortschritt teilen |
+| paylasim.hafta | Diese Woche habe ich {vakit} Tagesgebete verrichtet |
+| paylasim.haftaKazali | Diese Woche habe ich {vakit} Tagesgebete verrichtet und {kaza} Gebete nachgeholt |
+| paylasim.haftaDugme | Woche teilen |
 | tebrik.mubarek | Gesegnete {ad} |
 | tebrik.kandilAlt | Mögen deine Gebete angenommen werden. |
 | tebrik.bayramAlt | Viele friedliche Feste. |
@@ -472,6 +482,8 @@
 | bildirim.kazaGovde | Dein heutiges Ziel sind {n} Nachholgebete. Du kannst sie noch vor Tagesende beten. |
 | bildirim.aySonuBaslik | Der Monat endet |
 | bildirim.aySonuGovde | Im Verlauf siehst du, wie viele Gebete du diesen Monat nachgeholt hast. |
+| bildirim.haftaSonuBaslik | Deine Woche |
+| bildirim.haftaSonuGovde | Im Verlauf siehst du, wie viele Gebete du diese Woche verrichtet und nachgeholt hast. |
 | bildirim.gununBaslik | {baslik} |
 | bildirim.kanalKalici | Nächstes Gebet |
 | kalici.baslik | Nächstes: {vakit} {saat} |
@@ -512,6 +524,8 @@
 | ayar.kazaHatirlatma | Erinnerung ans Nachholziel |
 | ayar.aylikOzet | Monatsübersicht |
 | ayar.aylikOzetAlt | Erinnert dich am letzten Tag des Monats um 20:00 an die Übersicht. |
+| ayar.haftalikOzet | Wochenübersicht |
+| ayar.haftalikOzetAlt | Erinnert dich sonntags um 19:00 an die Übersicht der Woche. |
 | ayar.kazaHatirlatmaAlt | Um 21:00 an Tagen, an denen du dein Ziel nicht erreicht hast. |
 | ayar.kaliciVakit | Nächstes Gebet in der Benachrichtigungsleiste |
 | ayar.kaliciVakitAlt | Das nächste Gebet und die verbleibende Zeit sind immer in der Benachrichtigungsleiste zu sehen. |

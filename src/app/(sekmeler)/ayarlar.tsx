@@ -260,6 +260,12 @@ export default function AyarlarEkrani() {
           onChange={(acik) => ayarlariGuncelle((x) => ({ ...x, tesbihatOner: acik }))}
         />
         <AnahtarSatiri
+          baslik={t('ayar.haftalikOzet')}
+          alt={t('ayar.haftalikOzetAlt')}
+          deger={b.haftalikOzet}
+          onChange={(acik) => bildirimDegistir({ haftalikOzet: acik })}
+        />
+        <AnahtarSatiri
           baslik={t('ayar.aylikOzet')}
           alt={t('ayar.aylikOzetAlt')}
           deger={b.aylikOzet}

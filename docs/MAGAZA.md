@@ -134,7 +134,7 @@ Not: Google'ın "Veri güvenliği formu için AdMob" belgesi güncel cevapları 
 1.3.0 yayınlanmadı; bu not ikisini birlikte anlatır.
 ```
 <tr-TR>
-Yeni: Günün kartı (ayet, hadis, dua, esma) ve ana ekran widget'ı; namazdan sonra tek dokunuşla tesbihat ya da kaza; Esmaları öğren oyunu; Ramazan günlüğü ve Ramazan'da bir hatim planı; bildirim çubuğunda sıradaki vakit; tebrik ve ilerleme kartlarını paylaşma; yenilenen ana ekran ve Kaza kıl ekranı.
+Yeni: Günün kartı (ayet, hadis, dua, esma) ve ana ekran widget'ı; namazdan sonra tek dokunuşla tesbihat ya da kaza; Esmaları öğren oyunu; Ramazan günlüğü ve Ramazan'da bir hatim planı; bildirim çubuğunda sıradaki vakit; haftalık özet ve paylaşma; kaza hatırlatmasından tek dokunuşla kaza; gerçek hızına göre bitiş tarihi; İngilizce ve Almanca; yenilenen ana ekran ve Kaza kıl ekranı.
 </tr-TR>
 ```
 

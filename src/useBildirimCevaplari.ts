@@ -13,9 +13,11 @@ export function useBildirimCevaplari() {
 
   useEffect(() => {
     const isle = (r: Notifications.NotificationResponse) => {
-      bildirimCevabiIsle(r.notification.request.content.data, r.actionIdentifier);
-      // Ay sonu özeti bildirimine dokununca Geçmiş açılır (gezinme hazır olsun diye bir sonraki turda).
-      if (bildirimVerisiOku(r.notification.request.content.data)?.tur === 'aySonu') {
+      const kaza = bildirimCevabiIsle(r.notification.request.content.data, r.actionIdentifier);
+      const tur = bildirimVerisiOku(r.notification.request.content.data)?.tur;
+      // Ay ve hafta sonu özetine dokununca ya da kaza hatırlatmasından kaza kılınınca Geçmiş açılır;
+      // kaydedilen kaza orada görünür ve geri alınabilir (gezinme hazır olsun diye bir sonraki turda).
+      if (tur === 'aySonu' || tur === 'haftaSonu' || kaza) {
         setTimeout(() => router.push('/gecmis'), 0);
       }
       Notifications.dismissNotificationAsync(r.notification.request.identifier).catch(() => {});
